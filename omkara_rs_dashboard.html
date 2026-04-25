@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omkara Capital — RS Dashboard</title>
 <style>
-/* ── BORING AMC INSPIRED – CLEAN LIGHT THEME ─── */
 :root {
   --bg:#F5F4F0; --surface:#FFFFFF; --surface2:#EEEDE8; --border:#DDDCD6;
   --text:#1C1B18; --muted:#78776E; --accent:#2C5530;
@@ -14,89 +13,78 @@
   --c3s:#D97706; --c3b:#FFFBEB; --c3i:#92400E;
   --c2s:#EA580C; --c2b:#FFF7ED; --c2i:#C2410C;
   --c1s:#DC2626; --c1b:#FEF2F2; --c1i:#B91C1C;
-  --up:#15803D; --dn:#B91C1C; --neu:#78776E;
+  --up:#15803D; --dn:#B91C1C;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;font-size:13px;line-height:1.5;min-height:100vh;}
 
-/* HEADER */
 .hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:9px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;gap:8px;flex-wrap:wrap;}
-.hdr-title{font-size:15px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;}
+.hdr-title{font-size:15px;font-weight:700;letter-spacing:-.2px;}
 .hdr-title span{color:var(--muted);font-weight:400;font-size:12px;}
-.hdr-right{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+.hdr-r{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
 
-/* BUTTONS / INPUTS */
 .btn{padding:5px 12px;border-radius:5px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;cursor:pointer;transition:background .12s;white-space:nowrap;}
 .btn:hover{background:var(--surface2);}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
-.btn.primary:hover{background:#1E3D22;}
-.btn.danger{background:#FEF2F2;color:var(--dn);border-color:#FECACA;}
-.btn.danger:hover{background:#FEE2E2;}
-.btn.sm{padding:3px 9px;font-size:11px;}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn.pri:hover{background:#1E3D22;}
+.btn.dng{background:#FEF2F2;color:var(--dn);border-color:#FECACA;}
+.btn.sm{padding:3px 8px;font-size:11px;}
 .btn:disabled{opacity:.4;cursor:not-allowed;}
 input[type=text],select{padding:5px 9px;border-radius:5px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;outline:none;}
 input[type=text]:focus,select:focus{border-color:var(--accent);}
 input[type=number]{width:52px;text-align:center;padding:3px 5px;border-radius:5px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;}
 
-/* MAIN */
 .main{padding:14px 20px;max-width:1700px;margin:0 auto;}
 
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin-bottom:12px;}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:12px;}
 .sc{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px 12px;}
 .sc .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
 .sc .val{font-size:18px;font-weight:700;}
 
-/* CACHE BAR */
-.cachebar{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:7px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;font-size:11px;flex-wrap:wrap;}
-.cache-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;}
+.cachebar{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;font-size:11px;flex-wrap:wrap;}
+.cdot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;}
 
-/* TABS */
 .tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:10px;}
 .tab{padding:7px 15px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--muted);font-size:13px;font-weight:500;transition:color .12s,border-color .12s;}
 .tab:hover{color:var(--text);}
 .tab.active{color:var(--accent);border-bottom-color:var(--accent);}
 
-/* TOOLBAR (weights + benchmark) */
-.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px 14px;margin-bottom:9px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
-.tb-group{display:flex;align-items:center;gap:8px;font-size:12px;}
-.tb-sep{width:1px;height:20px;background:var(--border);}
-.tb-lbl{color:var(--muted);font-weight:500;}
+.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px 14px;margin-bottom:9px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.tsep{width:1px;height:20px;background:var(--border);}
+.tlbl{color:var(--muted);font-size:12px;font-weight:500;}
 .wi{display:flex;align-items:center;gap:5px;font-size:12px;}
 .wi label{color:var(--muted);}
 
-/* FILTERS */
 .filters{display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap;align-items:center;}
 
-/* LEGEND */
 .legend{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:11px;color:var(--muted);}
 .leg{display:flex;align-items:center;gap:3px;}
-.leg-s{width:10px;height:14px;border-radius:2px;}
+.legs{width:10px;height:14px;border-radius:2px;}
 
 /* HEAT MAP */
-.heatmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:8px;}
+.heatmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
 .scard{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:7px;padding:10px 11px;transition:box-shadow .12s;}
 .scard:hover{box-shadow:0 2px 10px rgba(0,0,0,.09);}
-.scard .rank{float:right;font-size:10px;color:var(--muted);}
-.scard .sname{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:22px;margin-bottom:1px;}
-.scard .san{font-size:10px;color:var(--muted);margin-bottom:6px;}
-.scard .sprice{font-size:15px;font-weight:700;}
-.scard .schg{font-size:11px;margin:2px 0 6px;}
-.sbar-bg{height:3px;background:var(--surface2);border-radius:2px;margin-bottom:4px;}
-.sbar{height:100%;border-radius:2px;transition:width .4s;}
-.slabels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;}
+.scard .rnk{float:right;font-size:10px;color:var(--muted);}
+.scard .nm{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:22px;margin-bottom:1px;}
+.scard .sym{font-size:10px;color:var(--muted);font-family:monospace;margin-bottom:6px;}
+.scard .pr{font-size:15px;font-weight:700;}
+.scard .ch{font-size:11px;margin:2px 0 6px;}
+.sb{height:3px;background:var(--surface2);border-radius:2px;margin-bottom:4px;}
+.sbf{height:100%;border-radius:2px;transition:width .4s;}
+.sll{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;}
 .dots{display:flex;gap:3px;align-items:center;}
 .dot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(0,0,0,.08);}
-.dot-lbl{font-size:9px;color:var(--muted);margin-left:2px;}
+.dotl{font-size:9px;color:var(--muted);margin-left:2px;}
 
 /* TABLE */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:7px;}
-.dtbl{width:100%;border-collapse:collapse;}
-.dtbl th{background:var(--surface2);padding:7px 11px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;position:sticky;top:0;}
-.dtbl th:hover{color:var(--text);}
-.dtbl td{padding:6px 11px;border-bottom:1px solid var(--border);white-space:nowrap;font-size:12px;}
-.dtbl tbody tr:last-child td{border-bottom:none;}
-.dtbl tbody tr:hover td{background:#FAFAF7;}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:7px;}
+.dt{width:100%;border-collapse:collapse;}
+.dt th{background:var(--surface2);padding:7px 11px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;position:sticky;top:0;}
+.dt th:hover{color:var(--text);}
+.dt td{padding:6px 11px;border-bottom:1px solid var(--border);white-space:nowrap;font-size:12px;}
+.dt tbody tr:last-child td{border-bottom:none;}
+.dt tbody tr:hover td{background:#FAFAF7;}
 .badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;}
 .badge.up{background:#DCFCE7;color:#15803D;}
 .badge.dn{background:#FEE2E2;color:#B91C1C;}
@@ -104,25 +92,23 @@ input[type=number]{width:52px;text-align:center;padding:3px 5px;border-radius:5p
 
 /* UNIVERSE */
 .upanel{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:15px;}
-.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;max-height:500px;overflow-y:auto;margin-top:10px;}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;max-height:500px;overflow-y:auto;margin-top:10px;}
 .uitem{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:5px;}
 .uitem:hover{background:var(--surface2);}
-.uitem .ucheck{flex-shrink:0;cursor:pointer;}
-.uitem .uinfo{flex:1;min-width:0;}
-.uitem .un{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.uitem .utrow{display:flex;align-items:center;gap:5px;margin-top:1px;}
-.ticker-badge{font-size:10px;color:var(--muted);background:var(--surface2);padding:1px 5px;border-radius:3px;cursor:pointer;font-family:monospace;}
-.ticker-badge:hover{background:var(--border);color:var(--text);}
-.status-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.ticker-edit-wrap{display:flex;align-items:center;gap:4px;}
-.ticker-input{width:140px;font-size:11px;padding:2px 6px;font-family:monospace;}
-.usec-hdr{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 8px 3px;border-bottom:1px solid var(--border);margin-bottom:1px;display:flex;justify-content:space-between;}
+.uinfo{flex:1;min-width:0;}
+.un{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.usym{font-size:10px;color:var(--muted);font-family:monospace;cursor:pointer;background:var(--surface2);padding:1px 5px;border-radius:3px;}
+.usym:hover{background:var(--border);}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ushdr{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 8px 3px;border-bottom:1px solid var(--border);margin-bottom:1px;display:flex;justify-content:space-between;}
+.tedit{display:flex;align-items:center;gap:4px;}
+.tinp{width:150px;font-size:11px;padding:2px 6px;font-family:monospace;}
 
-/* INDICES MANAGER */
-.idx-panel{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:15px;margin-top:12px;}
-.idx-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;}
-.idx-item:hover{background:var(--surface2);}
-.idx-tag{font-size:10px;background:var(--surface2);color:var(--muted);padding:2px 6px;border-radius:3px;font-family:monospace;}
+/* SETTINGS */
+.spanel{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:15px;margin-bottom:12px;}
+.irow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:5px;}
+.irow:hover{background:var(--surface2);}
+.itag{font-size:10px;background:var(--surface2);color:var(--muted);padding:2px 7px;border-radius:3px;font-family:monospace;}
 
 /* LOADING */
 .loading{text-align:center;padding:50px 20px;color:var(--muted);}
@@ -130,14 +116,14 @@ input[type=number]{width:52px;text-align:center;padding:3px 5px;border-radius:5p
 @keyframes spin{to{transform:rotate(360deg);}}
 .pbar{width:240px;height:3px;background:var(--border);border-radius:2px;margin:8px auto 0;}
 .pfill{height:100%;background:var(--accent);border-radius:2px;transition:width .2s;}
-.ptext{font-size:12px;color:var(--text);margin-bottom:4px;}
 
 /* TOOLTIP */
-.tip{position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:12px 14px;font-size:12px;pointer-events:none;z-index:999;min-width:215px;box-shadow:0 4px 20px rgba(0,0,0,.12);display:none;}
-.tip-title{font-weight:700;font-size:13px;margin-bottom:8px;}
-.tip-grid{display:grid;grid-template-columns:auto auto;gap:3px 14px;}
-.tip-lbl{color:var(--muted);}
-.tip-sep{border-top:1px solid var(--border);grid-column:1/-1;margin:4px 0;}
+.tip{position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:12px 14px;font-size:12px;pointer-events:none;z-index:999;min-width:220px;box-shadow:0 4px 20px rgba(0,0,0,.12);display:none;}
+.ttl{font-weight:700;font-size:13px;margin-bottom:2px;}
+.tsub{font-size:10px;color:var(--muted);font-family:monospace;margin-bottom:8px;}
+.tg{display:grid;grid-template-columns:auto auto;gap:3px 14px;}
+.tl{color:var(--muted);}
+.tsep{border-top:1px solid var(--border);grid-column:1/-1;margin:4px 0;}
 
 .hidden{display:none!important;}
 </style>
@@ -146,39 +132,38 @@ input[type=number]{width:52px;text-align:center;padding:3px 5px;border-radius:5p
 
 <div class="hdr">
   <div class="hdr-title">Omkara Capital &nbsp;<span>/ RS Line Dashboard</span></div>
-  <div class="hdr-right">
-    <input type="text" id="searchInput" placeholder="Search…" style="width:140px">
-    <button class="btn primary" id="refreshBtn" onclick="doRefresh(false)">↻ Refresh</button>
-    <button class="btn" onclick="doRefresh(true)" title="Force re-fetch, ignore cache">↻ Force Reload</button>
+  <div class="hdr-r">
+    <input type="text" id="srch" placeholder="Search symbol or name…" style="width:180px">
+    <button class="btn pri" id="rfBtn" onclick="doRefresh(false)">↻ Refresh</button>
+    <button class="btn" onclick="doRefresh(true)" title="Force-fetch, bypass cache">↻ Force</button>
     <button class="btn" onclick="showTab('settings')">⚙ Settings</button>
-    <span id="lastUpd" style="color:var(--muted);font-size:11px"></span>
+    <span id="lupd" style="color:var(--muted);font-size:11px"></span>
   </div>
 </div>
 
 <div class="main">
 
-  <!-- Stats -->
   <div class="stats">
-    <div class="sc"><div class="lbl">Active Stocks</div><div class="val" id="sTotal" style="color:var(--accent)">—</div></div>
-    <div class="sc"><div class="lbl">RS &gt; 20d MA</div><div class="val" id="s20d" style="color:var(--up)">—</div></div>
-    <div class="sc"><div class="lbl">RS &gt; 100d MA</div><div class="val" id="s100d" style="color:var(--up)">—</div></div>
+    <div class="sc"><div class="lbl">Universe</div><div class="val" id="sTotal" style="color:var(--accent)">—</div></div>
+    <div class="sc"><div class="lbl">RS &gt; 20d MA</div><div class="val" id="s20" style="color:var(--up)">—</div></div>
+    <div class="sc"><div class="lbl">RS &gt; 100d MA</div><div class="val" id="s100" style="color:var(--up)">—</div></div>
     <div class="sc"><div class="lbl">RS &gt; 20W MA</div><div class="val" id="s20w" style="color:var(--up)">—</div></div>
     <div class="sc"><div class="lbl">All 3 Green</div><div class="val" id="sAll" style="color:var(--up)">—</div></div>
-    <div class="sc"><div class="lbl" id="bseLbl">Benchmark</div><div class="val" id="sBse" style="font-size:13px">—</div></div>
+    <div class="sc"><div class="lbl" id="bLbl">Benchmark</div><div class="val" id="sBench" style="font-size:13px">—</div></div>
   </div>
 
-  <!-- Cache bar -->
-  <div class="cachebar" id="cachebar">
-    <span><span class="cache-dot" id="cacheDot" style="background:var(--muted)"></span><span id="cacheMsg">Loading cache…</span></span>
-    <span style="color:var(--muted)">Cache TTL: <select id="ttlSel" onchange="saveTTL()" style="padding:2px 6px;font-size:11px">
-      <option value="4">4 hours</option><option value="8">8 hours</option>
-      <option value="24">24 hours</option><option value="168">1 week</option>
-    </select></span>
-    <button class="btn sm danger" onclick="clearAllCache()">🗑 Clear Cache</button>
-    <span id="cachedCount" style="color:var(--muted);font-size:11px"></span>
+  <div class="cachebar">
+    <span><span class="cdot" id="cdot" style="background:var(--muted)"></span><span id="cmsg">Checking cache…</span></span>
+    <span style="color:var(--muted)">TTL:
+      <select id="ttlSel" onchange="saveTTL()" style="padding:2px 6px;font-size:11px">
+        <option value="4">4 h</option><option value="8">8 h</option>
+        <option value="24">24 h</option><option value="168">1 week</option>
+      </select>
+    </span>
+    <button class="btn sm dng" onclick="clearCache()">🗑 Clear Cache</button>
+    <span id="ccount" style="color:var(--muted)"></span>
   </div>
 
-  <!-- Tabs -->
   <div class="tabs">
     <div class="tab active" data-tab="heatmap"   onclick="showTab('heatmap')">Heat Map</div>
     <div class="tab"        data-tab="table"      onclick="showTab('table')">Rankings</div>
@@ -187,44 +172,39 @@ input[type=number]{width:52px;text-align:center;padding:3px 5px;border-radius:5p
     <div class="tab"        data-tab="settings"   onclick="showTab('settings')">⚙ Settings</div>
   </div>
 
-  <!-- Toolbar -->
   <div class="toolbar">
-    <span class="tb-lbl">Benchmark:</span>
-    <select id="benchmarkSel" onchange="onBenchmarkChange()" style="font-size:12px;padding:4px 8px"></select>
-    <div class="tb-sep"></div>
-    <span class="tb-lbl">RS MA Weights:</span>
-    <div class="wi"><label>20-Day</label>  <input type="number" id="w20"  value="20" min="0" max="100" onchange="onWChange()">%</div>
-    <div class="wi"><label>100-Day</label> <input type="number" id="w100" value="30" min="0" max="100" onchange="onWChange()">%</div>
-    <div class="wi"><label>20-Week</label> <input type="number" id="w20w" value="50" min="0" max="100" onchange="onWChange()">%</div>
+    <span class="tlbl">Benchmark:</span>
+    <select id="benchSel" onchange="onBenchChange()" style="font-size:12px;padding:4px 8px"></select>
+    <div class="tsep"></div>
+    <span class="tlbl">RS MA Weights:</span>
+    <div class="wi"><label>20d</label>  <input type="number" id="w20"  value="20" min="0" max="100" onchange="onWChange()">%</div>
+    <div class="wi"><label>100d</label> <input type="number" id="w100" value="30" min="0" max="100" onchange="onWChange()">%</div>
+    <div class="wi"><label>20W</label>  <input type="number" id="w20w" value="50" min="0" max="100" onchange="onWChange()">%</div>
     <span id="wtot" style="font-size:11px;font-weight:600;color:var(--up)">100%</span>
-    <div class="tb-sep"></div>
-    <select id="selAnalyst" onchange="renderTab()" style="font-size:12px"><option value="">All Analysts</option></select>
-    <select id="selSector"  onchange="renderTab()" style="font-size:12px"><option value="">All Sectors</option></select>
-    <select id="selSort"    onchange="renderTab()" style="font-size:12px">
-      <option value="score">Sort: Score</option>
+    <div class="tsep"></div>
+    <select id="sortSel" onchange="renderTab()" style="font-size:12px">
+      <option value="score">Sort: RS Score</option>
       <option value="rs20">Sort: RS vs 20d</option>
       <option value="rs100">Sort: RS vs 100d</option>
-      <option value="c1d">Sort: 1D Chg</option>
-      <option value="c1m">Sort: 1M Chg</option>
-      <option value="c3m">Sort: 3M Chg</option>
+      <option value="c1d">Sort: 1D</option>
+      <option value="c1m">Sort: 1M</option>
+      <option value="c3m">Sort: 3M</option>
     </select>
     <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px">
       <input type="checkbox" id="hideND" onchange="renderTab()"> Hide no-data
     </label>
   </div>
 
-  <!-- Legend (heatmap / table only) -->
-  <div class="legend" id="legendRow">
-    <strong style="color:var(--text)">RS Score:</strong>
-    <div class="leg"><div class="leg-s" style="background:var(--c5s)"></div>80–100 Strong</div>
-    <div class="leg"><div class="leg-s" style="background:var(--c4s)"></div>65–80 Good</div>
-    <div class="leg"><div class="leg-s" style="background:var(--c3s)"></div>50–65 Neutral</div>
-    <div class="leg"><div class="leg-s" style="background:var(--c2s)"></div>35–50 Weak</div>
-    <div class="leg"><div class="leg-s" style="background:var(--c1s)"></div>0–35 Lagging</div>
-    <span style="margin-left:6px;color:var(--muted)">● Dots: RS vs 20d · 100d · 20W</span>
+  <div class="legend">
+    <strong style="color:var(--text)">RS Score (Stock ÷ Index):</strong>
+    <div class="leg"><div class="legs" style="background:var(--c5s)"></div>80–100 Strong</div>
+    <div class="leg"><div class="legs" style="background:var(--c4s)"></div>65–80 Good</div>
+    <div class="leg"><div class="legs" style="background:var(--c3s)"></div>50–65 Neutral</div>
+    <div class="leg"><div class="legs" style="background:var(--c2s)"></div>35–50 Weak</div>
+    <div class="leg"><div class="legs" style="background:var(--c1s)"></div>0–35 Lagging</div>
+    <span style="margin-left:6px">● Dots: RS vs 20d · 100d · 20W MA</span>
   </div>
 
-  <!-- Tab content -->
   <div id="tabHeatmap"></div>
   <div id="tabTable"     class="hidden"></div>
   <div id="tabTechnical" class="hidden"></div>
@@ -236,234 +216,208 @@ input[type=number]{width:52px;text-align:center;padding:3px 5px;border-radius:5p
 
 <script>
 // ═══════════════════════════════════════════════════════════
-// DEFAULT UNIVERSE (verified tickers as of Apr 2026)
+// SYMBOL FORMAT: Google Finance  →  Yahoo Finance
+// NSE:TATAMOTORS → TATAMOTORS.NS
+// INDEXBOM:BSE_500 → BSE-500.BO  etc.
 // ═══════════════════════════════════════════════════════════
-const DEFAULT_UNIVERSE = [
-  {name:"Xpro India",            t:"XPROINDIA.NS",  analyst:"Aazeb",    sector:"Industrial"},
-  {name:"Fedbank Financial",     t:"FEDFINA.NS",    analyst:"Aazeb",    sector:"Financials"},
-  {name:"Northern Arc Capital",  t:"NORTHARC.NS",   analyst:"Aazeb",    sector:"Financials"},
-  {name:"Shriram Pistons",       t:"SHRIPISTON.NS", analyst:"Abhishek", sector:"Auto"},
-  {name:"Exide Industries",      t:"EXIDEIND.NS",   analyst:"Abhishek", sector:"Auto"},
-  {name:"Sansera Engineering",   t:"SANSERA.NS",    analyst:"Abhishek", sector:"Auto"},
-  {name:"Tata Motors",           t:"TATAMOTORS.NS", analyst:"Abhishek", sector:"Auto"},
-  {name:"Craftsman Automation",  t:"CRAFTSMAN.NS",  analyst:"Abhishek", sector:"Auto"},
-  {name:"Kennametal India",      t:"KENNAMET.NS",   analyst:"Abhishek", sector:"Industrial"},
-  {name:"SJS Enterprises",       t:"SJS.NS",        analyst:"Abhishek", sector:"Auto"},
-  {name:"Happy Forgings",        t:"HAPPYFORG.NS",  analyst:"Abhishek", sector:"Auto"},
-  {name:"Sundram Fasteners",     t:"SUNDRMFAST.NS", analyst:"Abhishek", sector:"Auto"},
-  {name:"Belrise Industries",    t:"BELRISE.NS",    analyst:"Abhishek", sector:"Auto"},
-  {name:"VST Tillers Tractors",  t:"VSTTILLERS.NS", analyst:"Abhishek", sector:"Auto"},
-  {name:"United Spirits",        t:"UNITDSPR.NS",   analyst:"Trusha",   sector:"FMCG"},
-  {name:"FDC Ltd",               t:"FDC.NS",        analyst:"Kenil",    sector:"Pharma"},
-  {name:"HCC",                   t:"HCC.NS",        analyst:"Kenil",    sector:"Infra"},
-  {name:"Shilpa Medicare",       t:"SHILPAMED.NS",  analyst:"Kenil",    sector:"Pharma"},
-  {name:"Aarti Pharmalabs",      t:"AARTIPHARM.NS", analyst:"Kenil",    sector:"Pharma"},
-  {name:"Ambuja Cement",         t:"AMBUJACEM.NS",  analyst:"Parth",    sector:"Cement"},
-  {name:"KCP Ltd",               t:"KCP.NS",        analyst:"Parth",    sector:"Cement"},
-  {name:"Birla Corporation",     t:"BIRLACORPN.NS", analyst:"Parth",    sector:"Cement"},
-  {name:"MoldTek Packaging",     t:"MOLDTKPAC.NS",  analyst:"Parth",    sector:"Packaging"},
-  {name:"Tega Industries",       t:"TEGA.NS",       analyst:"Parth",    sector:"Industrial"},
-  {name:"Ion Exchange India",    t:"IONEXCHANG.NS", analyst:"Pranav",   sector:"Industrial"},
-  {name:"Greenpanel Industries", t:"GREENPANEL.NS", analyst:"Pranav",   sector:"Consumer"},
-  {name:"Shyam Metalics",        t:"SHYAMMETL.NS",  analyst:"Rakesh",   sector:"Metals"},
-  {name:"Bharat Forge",          t:"BHARATFORG.NS", analyst:"Rakesh",   sector:"Auto"},
-  {name:"Sandur Manganese",      t:"SANDUMA.NS",    analyst:"Rakesh",   sector:"Metals"},
-  {name:"Shipping Corp India",   t:"SCI.NS",        analyst:"Rakesh",   sector:"Logistics"},
-  {name:"Vedanta",               t:"VEDL.NS",       analyst:"Rakesh",   sector:"Metals"},
-  {name:"Borosil Renewables",    t:"BORORENEW.NS",  analyst:"Rikin",    sector:"Energy"},
-  {name:"Apollo Pipes",          t:"APOLLOPIPE.NS", analyst:"Rikin",    sector:"Industrial"},
-  {name:"Alkyl Amines",          t:"ALKYLAMINE.NS", analyst:"Rikin",    sector:"Chemicals"},
-  {name:"Archean Chemicals",     t:"ARCHEAN.NS",    analyst:"Rikin",    sector:"Chemicals"},
-  {name:"NOCIL",                 t:"NOCIL.NS",      analyst:"Rikin",    sector:"Chemicals"},
-  {name:"Ami Organics",          t:"AMIORG.NS",     analyst:"Rikin",    sector:"Chemicals"},
-  {name:"Multi Commodity Exch",  t:"MCX.NS",        analyst:"Rikin",    sector:"Financials"},
-  {name:"Sudarshan Chemicals",   t:"SUDARSCHEM.NS", analyst:"Rikin",    sector:"Chemicals"},
-  {name:"Tanfac Industries",     t:"TANFAC.NS",     analyst:"Rikin",    sector:"Chemicals"},
-  {name:"Technocraft Industries",t:"TECHNOCRAFT.NS",analyst:"Shivam",   sector:"Industrial"},
-  {name:"Cyient",                t:"CYIENT.NS",     analyst:"Shivam",   sector:"IT"},
-  {name:"Brigade Enterprises",   t:"BRIGADE.NS",    analyst:"Shivam",   sector:"Realty"},
-  {name:"Prestige Estates",      t:"PRESTIGE.NS",   analyst:"Shivam",   sector:"Realty"},
-  {name:"Oberoi Realty",         t:"OBEROIRLTY.NS", analyst:"Shivam",   sector:"Realty"},
-  {name:"Rolex Rings",           t:"ROLEXRINGS.NS", analyst:"Shivam",   sector:"Auto"},
-  {name:"SKF India",             t:"SKFINDIA.NS",   analyst:"Shivam",   sector:"Auto"},
-  {name:"Carborundum Universal", t:"CARBORUNIV.NS", analyst:"Shivam",   sector:"Industrial"},
-  {name:"Thirumalai Chemicals",  t:"THIRUMALAI.NS", analyst:"Tanish",   sector:"Chemicals"},
-  {name:"Styrenix Perf Material",t:"STYRENIX.NS",   analyst:"Tanish",   sector:"Chemicals"},
-  {name:"Sai Silk (Kalamandir)", t:"KALAMANDIR.NS", analyst:"Trusha",   sector:"Consumer"},
-  {name:"Hawkins Cookers",       t:"HAWKINCOOK.NS", analyst:"Trusha",   sector:"Consumer"},
-  {name:"Pearl Global",          t:"PGIL.NS",       analyst:"Varun",    sector:"Textiles"},
-  {name:"Gokaldas Exports",      t:"GOKALDAS.NS",   analyst:"Varun",    sector:"Textiles"},
-  {name:"India Shelter Finance", t:"INDIASHLTR.NS", analyst:"Varun",    sector:"Financials"},
-  {name:"SBFC Finance",          t:"SBFC.NS",       analyst:"Varun",    sector:"Financials"},
-  {name:"IIFL Finance",          t:"IIFL.NS",       analyst:"Varun",    sector:"Financials"},
-  {name:"Eureka Forbes",         t:"EUREKAFORB.NS", analyst:"Trusha",   sector:"Consumer"},
+const IDX_MAP = {
+  'INDEXBOM:BSE_500':          'BSE-500.BO',
+  'INDEXNSE:NIFTY_50':         '^NSEI',
+  'INDEXNSE:NIFTY_500':        '^CNX500',
+  'INDEXBOM:SENSEX':           '^BSESN',
+  'INDEXNSE:NIFTY_MIDCAP_150': '^NSEMDCP150',
+  'INDEXNSE:NIFTY_BANK':       '^NSEBANK',
+  'INDEXNSE:NIFTY_SMALLCAP_250':'^CNXSC',
+  'INDEXNSE:NIFTY_200':        '^CNX200',
+};
+const IDX_MAP_REV = Object.fromEntries(Object.entries(IDX_MAP).map(([k,v])=>[v,k]));
+
+function gfToYF(sym) {
+  if (IDX_MAP[sym])               return IDX_MAP[sym];
+  if (sym.startsWith('NSE:'))     return sym.slice(4) + '.NS';
+  if (sym.startsWith('BSE:'))     return sym.slice(4) + '.BO';
+  if (sym.startsWith('BOM:'))     return sym.slice(4) + '.BO';
+  return sym; // already YF or unknown
+}
+
+function yfToGF(sym) {
+  if (IDX_MAP_REV[sym])           return IDX_MAP_REV[sym];
+  if (sym.endsWith('.NS'))        return 'NSE:' + sym.slice(0, -3);
+  if (sym.endsWith('.BO'))        return 'BSE:' + sym.slice(0, -3);
+  return sym;
+}
+
+function exchangeLabel(gfSym) {
+  if (gfSym.startsWith('NSE:'))  return 'NSE';
+  if (gfSym.startsWith('BSE:') || gfSym.startsWith('BOM:')) return 'BSE';
+  if (gfSym.startsWith('INDEX')) return 'INDEX';
+  return '';
+}
+
+// ═══════════════════════════════════════════════════════════
+// DEFAULT UNIVERSE  — Google Finance symbols only
+// ═══════════════════════════════════════════════════════════
+const DEFAULT_GF_SYMBOLS = [
+  'NSE:XPROINDIA','NSE:FEDFINA','NSE:NORTHARC',
+  'NSE:SHRIPISTON','NSE:EXIDEIND','NSE:SANSERA','NSE:TATAMOTORS',
+  'NSE:CRAFTSMAN','NSE:KENNAMET','NSE:SJS','NSE:HAPPYFORG',
+  'NSE:SUNDRMFAST','NSE:BELRISE','NSE:VSTTILLERS',
+  'NSE:UNITDSPR',
+  'NSE:FDC','NSE:HCC','NSE:SHILPAMED','NSE:AARTIPHARM',
+  'NSE:AMBUJACEM','NSE:KCP','NSE:BIRLACORPN','NSE:MOLDTKPAC','NSE:TEGA',
+  'NSE:IONEXCHANG','NSE:GREENPANEL',
+  'NSE:SHYAMMETL','NSE:BHARATFORG','NSE:SANDUMA','NSE:SCI','NSE:VEDL',
+  'NSE:BORORENEW','NSE:APOLLOPIPE','NSE:ALKYLAMINE','NSE:ARCHEAN',
+  'NSE:NOCIL','NSE:AMIORG','NSE:MCX','NSE:SUDARSCHEM','NSE:TANFAC',
+  'NSE:TECHNOCRAFT','NSE:CYIENT',
+  'NSE:BRIGADE','NSE:PRESTIGE','NSE:OBEROIRLTY',
+  'NSE:ROLEXRINGS','NSE:SKFINDIA','NSE:CARBORUNIV',
+  'NSE:THIRUMALAI','NSE:STYRENIX',
+  'NSE:KALAMANDIR','NSE:HAWKINCOOK',
+  'NSE:PGIL','NSE:GOKALDAS',
+  'NSE:INDIASHLTR','NSE:SBFC','NSE:IIFL',
+  'NSE:EUREKAFORB',
 ];
 
 const DEFAULT_INDICES = [
-  {label:"BSE 500",         ticker:"BSE-500.BO",   active:true},
-  {label:"Nifty 50",        ticker:"^NSEI",         active:true},
-  {label:"Nifty 500",       ticker:"^CNX500",       active:true},
-  {label:"BSE Sensex",      ticker:"^BSESN",        active:true},
-  {label:"Nifty Midcap 150",ticker:"^NSEMDCP150",   active:true},
-  {label:"Bank Nifty",      ticker:"^NSEBANK",      active:true},
+  {label:'BSE 500',          gf:'INDEXBOM:BSE_500'},
+  {label:'Nifty 50',         gf:'INDEXNSE:NIFTY_50'},
+  {label:'Nifty 500',        gf:'INDEXNSE:NIFTY_500'},
+  {label:'BSE Sensex',       gf:'INDEXBOM:SENSEX'},
+  {label:'Nifty Midcap 150', gf:'INDEXNSE:NIFTY_MIDCAP_150'},
+  {label:'Bank Nifty',       gf:'INDEXNSE:NIFTY_BANK'},
 ];
 
 // ═══════════════════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════════════════
-let universe    = loadUniverse();
-let indices     = loadIndices();
-let parsedCache = {};   // ticker → parsed data (from IndexedDB on startup, then memory)
-let mktData     = {};   // ticker → processed data
-let tickerStatus= {};   // ticker → 'ok'|'fail'|'pending'
-let benchParsed = null;
-let currentTab  = 'heatmap';
-let isLoading   = false;
-let currentBench= universe_getBench();
-
-function universe_getBench() {
-  return localStorage.getItem('omkara_bench') || 'BSE-500.BO';
-}
+let universe   = loadUniverse();   // [{gf, active}]
+let indices    = loadIndices();
+let nameCache  = loadNameCache();  // gf → fetched display name
+let parsedMap  = {};               // gf → parsed price data
+let mktMap     = {};               // gf → processed RS data
+let statusMap  = {};               // gf → 'ok'|'fail'|'pending'
+let benchParsed= null;
+let currentTab = 'heatmap';
+let isLoading  = false;
+let bench      = localStorage.getItem('bench_gf') || 'INDEXBOM:BSE_500';
 
 function loadUniverse() {
   try {
-    const s = localStorage.getItem('omkara_univ_v4');
+    const s = localStorage.getItem('univ_v5');
     if (s) {
       const saved = JSON.parse(s);
-      const map = Object.fromEntries(saved.map(x=>[x.t, x]));
-      return DEFAULT_UNIVERSE.map(d => ({
-        ...d,
-        t:      map[d.t]?.t      || d.t,
-        active: map[d.t] != null ? map[d.t].active : true,
-      })).concat(saved.filter(x => !DEFAULT_UNIVERSE.find(d => d.t===x.t)));
+      const map = Object.fromEntries(saved.map(x=>[x.gf,x]));
+      const merged = DEFAULT_GF_SYMBOLS.map(gf=>({gf, active: map[gf]?.active ?? true}));
+      // Add any user-added symbols not in default
+      saved.forEach(x=>{ if (!DEFAULT_GF_SYMBOLS.includes(x.gf)) merged.push(x); });
+      return merged;
     }
   } catch(e){}
-  return DEFAULT_UNIVERSE.map(d=>({...d, active:true}));
+  return DEFAULT_GF_SYMBOLS.map(gf=>({gf, active:true}));
 }
-
-function saveUniverse() { localStorage.setItem('omkara_univ_v4', JSON.stringify(universe)); }
+function saveUniverse(){ localStorage.setItem('univ_v5', JSON.stringify(universe)); }
 
 function loadIndices() {
-  try {
-    const s = localStorage.getItem('omkara_indices_v1');
-    if (s) return JSON.parse(s);
-  } catch(e){}
+  try { const s=localStorage.getItem('idx_v2'); if(s) return JSON.parse(s); } catch(e){}
   return [...DEFAULT_INDICES];
 }
-function saveIndices() { localStorage.setItem('omkara_indices_v1', JSON.stringify(indices)); }
+function saveIndices(){ localStorage.setItem('idx_v2', JSON.stringify(indices)); }
+
+function loadNameCache() {
+  try { const s=localStorage.getItem('names_v1'); if(s) return JSON.parse(s); } catch(e){}
+  return {};
+}
+function saveNameCache(){ localStorage.setItem('names_v1', JSON.stringify(nameCache)); }
 
 // ═══════════════════════════════════════════════════════════
 // INDEXEDDB CACHE
 // ═══════════════════════════════════════════════════════════
-const DB_NAME = 'OmkaraRS_v2', DB_VER = 1, STORE = 'priceData';
-let db = null;
+const DB='OmkaraRS_v3', DBV=1, ST='prices';
+let db=null;
 
-function openDB() {
-  if (db) return Promise.resolve(db);
-  return new Promise((res, rej) => {
-    const req = indexedDB.open(DB_NAME, DB_VER);
-    req.onerror   = () => rej(req.error);
-    req.onsuccess = () => { db = req.result; res(db); };
-    req.onupgradeneeded = e => {
-      const d = e.target.result;
-      if (!d.objectStoreNames.contains(STORE))
-        d.createObjectStore(STORE, { keyPath:'ticker' });
+function openDB(){
+  if(db) return Promise.resolve(db);
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open(DB,DBV);
+    r.onerror=()=>rej(r.error);
+    r.onsuccess=()=>{db=r.result;res(db);};
+    r.onupgradeneeded=e=>{
+      const d=e.target.result;
+      if(!d.objectStoreNames.contains(ST)) d.createObjectStore(ST,{keyPath:'k'});
     };
   });
 }
+const getTTL=()=>(+document.getElementById('ttlSel')?.value||4)*3600000;
 
-function getTTLms() { return (parseInt(document.getElementById('ttlSel')?.value||'4') || 4) * 3600000; }
-
-async function cacheGet(ticker) {
-  try {
-    const d = await openDB();
-    return new Promise(res => {
-      const req = d.transaction(STORE).objectStore(STORE).get(ticker);
-      req.onsuccess = () => {
-        const r = req.result;
-        res(r && (Date.now() - r.ts) < getTTLms() ? r.parsed : null);
-      };
-      req.onerror = () => res(null);
+async function dbGet(key){
+  try{
+    const d=await openDB();
+    return new Promise(res=>{
+      const q=d.transaction(ST).objectStore(ST).get(key);
+      q.onsuccess=()=>res(q.result&&Date.now()-q.result.ts<getTTL()?q.result.v:null);
+      q.onerror=()=>res(null);
     });
-  } catch(e) { return null; }
+  }catch{return null;}
 }
-
-async function cachePut(ticker, parsed) {
-  try {
-    const d = await openDB();
-    return new Promise(res => {
-      const tx = d.transaction(STORE,'readwrite');
-      tx.objectStore(STORE).put({ ticker, parsed, ts: Date.now() });
-      tx.oncomplete = res; tx.onerror = res;
+async function dbPut(key,val){
+  try{
+    const d=await openDB();
+    return new Promise(res=>{
+      const tx=d.transaction(ST,'readwrite');
+      tx.objectStore(ST).put({k:key,v:val,ts:Date.now()});
+      tx.oncomplete=res; tx.onerror=res;
     });
-  } catch(e){}
+  }catch{}
 }
-
-async function cacheGetAll() {
-  try {
-    const d = await openDB();
-    return new Promise(res => {
-      const req = d.transaction(STORE).objectStore(STORE).getAll();
-      req.onsuccess = () => res(req.result || []);
-      req.onerror = () => res([]);
+async function dbAll(){
+  try{
+    const d=await openDB();
+    return new Promise(res=>{
+      const q=d.transaction(ST).objectStore(ST).getAll();
+      q.onsuccess=()=>res(q.result||[]); q.onerror=()=>res([]);
     });
-  } catch(e) { return []; }
+  }catch{return [];}
 }
-
-async function clearAllCache() {
-  try {
-    const d = await openDB();
-    await new Promise(res => {
-      const tx = d.transaction(STORE,'readwrite');
-      tx.objectStore(STORE).clear();
-      tx.oncomplete = res;
-    });
-    parsedCache = {};
-    mktData = {};
-    updateCacheBar();
+async function clearCache(){
+  try{
+    const d=await openDB();
+    await new Promise(res=>{const tx=d.transaction(ST,'readwrite');tx.objectStore(ST).clear();tx.oncomplete=res;});
+    parsedMap={}; mktMap={};
     alert('Cache cleared. Click ↻ Refresh to reload.');
-  } catch(e) { alert('Could not clear cache: ' + e); }
+  }catch(e){alert('Error: '+e);}
+  updateCacheBar();
 }
+function saveTTL(){ localStorage.setItem('ttl', document.getElementById('ttlSel').value); }
 
-function saveTTL() { localStorage.setItem('omkara_ttl', document.getElementById('ttlSel').value); }
-
-async function updateCacheBar() {
-  const all = await cacheGetAll();
-  const now = Date.now();
-  const fresh = all.filter(x => (now - x.ts) < getTTLms()).length;
-  const total = universe.filter(s=>s.active).length + 1;
-  const dot = document.getElementById('cacheDot');
-  const msg = document.getElementById('cacheMsg');
-  const cnt = document.getElementById('cachedCount');
-  if (all.length === 0) {
-    dot.style.background = 'var(--muted)'; msg.textContent = 'No cache';
-  } else if (fresh === all.length) {
-    dot.style.background = 'var(--up)';
-    const oldest = Math.min(...all.map(x=>x.ts));
-    msg.textContent = `Cache fresh · Last updated: ${new Date(oldest).toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'})}`;
-  } else {
-    dot.style.background = 'var(--c3s)';
-    msg.textContent = `Partial cache (${fresh}/${all.length} fresh)`;
-  }
-  cnt.textContent = `${all.length} tickers cached`;
+async function updateCacheBar(){
+  const all=await dbAll(), now=Date.now(), ttl=getTTL();
+  const fresh=all.filter(x=>(now-x.ts)<ttl).length;
+  const dot=document.getElementById('cdot'), msg=document.getElementById('cmsg');
+  if(!all.length){ dot.style.background='var(--muted)'; msg.textContent='No cache'; }
+  else if(fresh===all.length){ dot.style.background='var(--up)';
+    const oldest=Math.min(...all.map(x=>x.ts));
+    msg.textContent='Cache fresh · '+new Date(oldest).toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'});
+  } else { dot.style.background='var(--c3s)'; msg.textContent=`Partial cache (${fresh}/${all.length} fresh)`; }
+  document.getElementById('ccount').textContent=all.length+' tickers cached';
 }
 
 // ═══════════════════════════════════════════════════════════
-// FETCH
+// FETCH  (Yahoo Finance via CORS proxy)
 // ═══════════════════════════════════════════════════════════
-const P1 = 'https://api.allorigins.win/raw?url=';
-const P2 = 'https://corsproxy.io/?';
+const P1='https://api.allorigins.win/raw?url=';
+const P2='https://corsproxy.io/?';
 
-async function yfFetch(symbol, range='2y') {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d&events=div,splits&includePrePost=false`;
-  for (const proxy of [P1, P2]) {
-    try {
-      const r = await fetch(proxy + encodeURIComponent(url), {signal: AbortSignal.timeout(15000)});
-      if (!r.ok) continue;
-      const j = await r.json();
-      const res = j?.chart?.result?.[0];
-      if (res?.timestamp?.length > 15) return res;
-    } catch(e){}
+async function yfFetch(yfSym, range='2y'){
+  const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?range=${range}&interval=1d&events=div&includePrePost=false`;
+  for(const px of [P1,P2]){
+    try{
+      const r=await fetch(px+encodeURIComponent(url),{signal:AbortSignal.timeout(15000)});
+      if(!r.ok) continue;
+      const j=await r.json();
+      const res=j?.chart?.result?.[0];
+      if(res?.timestamp?.length>15) return res;
+    }catch{}
   }
   return null;
 }
@@ -471,293 +425,279 @@ async function yfFetch(symbol, range='2y') {
 // ═══════════════════════════════════════════════════════════
 // PARSE + PROCESS
 // ═══════════════════════════════════════════════════════════
-function parseYF(raw) {
-  if (!raw) return null;
-  const q = raw.indicators?.quote?.[0];
-  if (!q) return null;
-  const ts = raw.timestamp||[], cl=q.close||[], vl=q.volume||[];
-  const dateMap={}, dates=[], closes=[];
-  for (let i=0; i<ts.length; i++) {
-    const c=cl[i]; if (!c||isNaN(c)||c<=0) continue;
-    const key = new Date(ts[i]*1000).toISOString().slice(0,10);
-    if (!dateMap[key]) { dateMap[key]={c,v:vl[i]||0}; dates.push(key); closes.push(c); }
+function parseYF(raw){
+  if(!raw) return null;
+  const q=raw.indicators?.quote?.[0]; if(!q) return null;
+  const ts=raw.timestamp||[], cl=q.close||[], vl=q.volume||[];
+  const dm={}, dates=[], closes=[];
+  for(let i=0;i<ts.length;i++){
+    const c=cl[i]; if(!c||isNaN(c)||c<=0) continue;
+    const k=new Date(ts[i]*1000).toISOString().slice(0,10);
+    if(!dm[k]){dm[k]={c,v:vl[i]||0};dates.push(k);closes.push(c);}
   }
-  return dates.length>5 ? {dateMap, dates, closes} : null;
+  // Extract name from meta
+  const meta=raw.meta||{};
+  const name=meta.longName||meta.shortName||null;
+  return dates.length>5?{dm,dates,closes,name}:null;
 }
 
-function sma(arr, n) {
-  if (arr.length<n) return null;
-  return arr.slice(-n).reduce((a,b)=>a+b,0)/n;
-}
-function rsi14(c) {
-  if (c.length<15) return null;
+function sma(a,n){ if(a.length<n)return null; return a.slice(-n).reduce((x,y)=>x+y,0)/n; }
+function rsi14(c){
+  if(c.length<15)return null;
   let g=0,l=0;
-  for (let i=c.length-14; i<c.length; i++) {
-    const d=c[i]-c[i-1]; d>0 ? g+=d : l-=d;
-  }
-  const ag=g/14, al=l/14; return al===0?100:100-100/(1+ag/al);
+  for(let i=c.length-14;i<c.length;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d;}
+  const ag=g/14,al=l/14; return al===0?100:100-100/(1+ag/al);
 }
 
-function buildRS(sp, np) {
-  if (!sp||!np) return null;
-  const rl=[], rd=[];
-  for (const d of sp.dates) {
-    const s=sp.dateMap[d], n=np.dateMap[d];
-    if (s&&n&&n.c>0) { rl.push(s.c/n.c); rd.push(d); }
+function buildRS(sp,np){
+  if(!sp||!np)return null;
+  const rl=[],rd=[];
+  for(const d of sp.dates){
+    const s=sp.dm[d],n=np.dm[d];
+    if(s&&n&&n.c>0){rl.push(s.c/n.c);rd.push(d);}  // RS = Stock / Index
   }
-  return rl.length>20 ? {rl,rd} : null;
+  return rl.length>20?{rl,rd}:null;
 }
 
-function getW() {
+function getW(){
   const a=+document.getElementById('w20')?.value||20;
   const b=+document.getElementById('w100')?.value||30;
   const c=+document.getElementById('w20w')?.value||50;
-  const tot=a+b+c||100;
-  return {w20:a/tot, w100:b/tot, w20w:c/tot};
+  const t=a+b+c||100;
+  return{w20:a/t,w100:b/t,w20w:c/t};
 }
 
-function processStock(sp, np) {
-  if (!sp) return null;
-  const c=sp.closes; if (c.length<10) return null;
-  const n=c.length, cur=c[n-1];
+function process(sp,np){
+  if(!sp)return null;
+  const c=sp.closes; if(c.length<10)return null;
+  const n=c.length,cur=c[n-1];
   const chg=p=>((cur-p)/p)*100;
   const rs=buildRS(sp,np);
-  let score=50, ab20=false, ab100=false, ab20w=false;
-  let p20=null, p100=null, p20w=null, trend5=null;
-  if (rs) {
-    const rl=rs.rl, cr=rl[rl.length-1];
-    const ma20=sma(rl,20), ma100=sma(rl,100);
+  let score=50,ab20=false,ab100=false,ab20w=false;
+  let p20=null,p100=null,p20w=null,t5=null;
+  if(rs){
+    const rl=rs.rl,cr=rl[rl.length-1];
+    const ma20=sma(rl,20),ma100=sma(rl,100);
     ab20=ma20!=null&&cr>ma20; ab100=ma100!=null&&cr>ma100; ab20w=ab100;
-    const pct=ma=>ma?(cr/ma-1)*100:null;
-    p20=pct(ma20); p100=pct(ma100); p20w=p100;
-    if (rl.length>=6) trend5=rl[rl.length-1]-rl[rl.length-6];
-    const ds=ma=>{ if(!ma)return 50; const d=Math.max(-12,Math.min(12,(cr/ma-1)*100)); return 50+(d/12)*50; };
-    const {w20,w100,w20w}=getW();
-    score=w20*ds(ma20)+w100*ds(ma100)+w20w*ds(ma100); // 20w uses ma100 (same period)
+    p20 =ma20  ? (cr/ma20 -1)*100 : null;
+    p100=ma100 ? (cr/ma100-1)*100 : null;
+    p20w=p100;
+    if(rl.length>=6)t5=rl[rl.length-1]-rl[rl.length-6];
+    const ds=ma=>{if(!ma)return 50;const d=Math.max(-12,Math.min(12,(cr/ma-1)*100));return 50+(d/12)*50;};
+    const{w20,w100,w20w}=getW();
+    score=w20*ds(ma20)+w100*ds(ma100)+w20w*ds(ma100);
   }
-  const h=Math.max(...c), l=Math.min(...c);
-  return {
-    cur, score, ab20, ab100, ab20w, p20, p100, p20w, trend5,
-    chg1d:n>1?chg(c[n-2]):0, chg1w:n>5?chg(c[n-6]):0,
-    chg1m:n>21?chg(c[n-22]):0, chg3m:n>63?chg(c[n-64]):0,
-    chg6m:n>126?chg(c[n-127]):0,
-    fromHigh:(cur-h)/h*100, rsi:rsi14(c),
-  };
+  const h=Math.max(...c),l=Math.min(...c);
+  return{cur,score,ab20,ab100,ab20w,p20,p100,p20w,t5,
+    c1d:n>1?chg(c[n-2]):0, c1w:n>5?chg(c[n-6]):0,
+    c1m:n>21?chg(c[n-22]):0, c3m:n>63?chg(c[n-64]):0,
+    fromH:(cur-h)/h*100, rsi:rsi14(c)};
 }
 
 // ═══════════════════════════════════════════════════════════
 // MAIN REFRESH
 // ═══════════════════════════════════════════════════════════
-async function doRefresh(forceReload=false) {
-  if (isLoading) return;
+async function doRefresh(force=false){
+  if(isLoading)return;
   isLoading=true;
-  const btn=document.getElementById('refreshBtn');
+  const btn=document.getElementById('rfBtn');
   btn.disabled=true; btn.textContent='⏳ Loading…';
-  loadingUI('Initialising…',0);
+  loadUI('Fetching benchmark…',0);
 
-  const active=universe.filter(s=>s.active);
-
-  // ── Benchmark ────────────────────────────────────────────
-  const bench=currentBench;
-  let np = !forceReload ? await cacheGet(bench) : null;
-  if (!np) {
-    loadingUI(`Fetching benchmark (${bench})…`, 0);
-    const raw=await yfFetch(bench);
+  // Benchmark
+  const bYF=gfToYF(bench);
+  let np=force?null:await dbGet(bYF);
+  if(!np){
+    const raw=await yfFetch(bYF);
     np=parseYF(raw);
-    if (np) await cachePut(bench, np);
+    if(np)await dbPut(bYF,np);
   }
   benchParsed=np;
-  updateBenchStat(bench, np);
+  updateBenchStat();
 
-  // ── Stocks ───────────────────────────────────────────────
+  // Stocks
+  const active=universe.filter(s=>s.active);
   const BATCH=4;
-  for (let i=0; i<active.length; i+=BATCH) {
-    loadingUI(`Loading stocks… ${Math.min(i+BATCH,active.length)}/${active.length}`, i/active.length);
+  for(let i=0;i<active.length;i+=BATCH){
+    loadUI(`Loading… ${Math.min(i+BATCH,active.length)}/${active.length}`,i/active.length);
     await Promise.all(active.slice(i,i+BATCH).map(async s=>{
-      try {
-        let parsed = !forceReload ? await cacheGet(s.t) : null;
-        if (!parsed) {
-          const raw=await yfFetch(s.t);
-          parsed=parseYF(raw);
-          if (parsed) { await cachePut(s.t,parsed); tickerStatus[s.t]='ok'; }
-          else         { tickerStatus[s.t]='fail'; }
-        } else { tickerStatus[s.t]='ok'; }
-        parsedCache[s.t]=parsed;
-        mktData[s.t]=processStock(parsed, benchParsed);
-      } catch(e) { tickerStatus[s.t]='fail'; mktData[s.t]=null; }
+      const yf=gfToYF(s.gf);
+      let parsed=force?null:await dbGet(yf);
+      if(!parsed){
+        const raw=await yfFetch(yf);
+        parsed=parseYF(raw);
+        if(parsed){await dbPut(yf,parsed);statusMap[s.gf]='ok';}
+        else statusMap[s.gf]='fail';
+      }else statusMap[s.gf]='ok';
+      parsedMap[s.gf]=parsed;
+      // Cache name
+      if(parsed?.name&&!nameCache[s.gf]){nameCache[s.gf]=parsed.name;}
+      mktMap[s.gf]=process(parsed,benchParsed);
     }));
     await new Promise(r=>setTimeout(r,200));
   }
-
+  saveNameCache();
   isLoading=false;
   btn.disabled=false; btn.textContent='↻ Refresh';
-  document.getElementById('lastUpd').textContent='Updated '+new Date().toLocaleTimeString('en-IN');
+  document.getElementById('lupd').textContent='Updated '+new Date().toLocaleTimeString('en-IN');
   await updateCacheBar();
   updateStats(); renderTab();
 }
 
-function updateBenchStat(bench, np) {
-  const label=indices.find(x=>x.ticker===bench)?.label || bench;
-  document.getElementById('bseLbl').textContent=label;
-  if (!np) { document.getElementById('sBse').textContent='Error'; return; }
-  const c=np.closes, cur=c[c.length-1], prev=c[c.length-2]||cur;
-  const chg=(cur-prev)/prev*100;
-  document.getElementById('sBse').innerHTML=
-    `<span style="font-size:12px">${cur.toFixed(0)}</span> <span style="font-size:10px;color:${chg>=0?'var(--up)':'var(--dn)'}">${chg>=0?'+':''}${chg.toFixed(2)}%</span>`;
-}
-
-function reprocessAll() {
+function reprocess(){
   universe.filter(s=>s.active).forEach(s=>{
-    if (parsedCache[s.t]) mktData[s.t]=processStock(parsedCache[s.t], benchParsed);
+    if(parsedMap[s.gf]) mktMap[s.gf]=process(parsedMap[s.gf],benchParsed);
   });
 }
 
-function onWChange() { updateWTotal(); reprocessAll(); updateStats(); renderTab(); }
-function onBenchmarkChange() {
-  currentBench=document.getElementById('benchmarkSel').value;
-  localStorage.setItem('omkara_bench', currentBench);
-  // Try to use cached benchmark data
-  cacheGet(currentBench).then(np=>{
-    if (np) { benchParsed=np; updateBenchStat(currentBench,np); reprocessAll(); updateStats(); renderTab(); }
-    else doRefresh(false);
-  });
-}
-
-function updateWTotal() {
-  const tot=['w20','w100','w20w'].reduce((s,id)=>s+(+document.getElementById(id)?.value||0),0);
+function onWChange(){ updWTot(); reprocess(); updateStats(); renderTab(); }
+function updWTot(){
+  const t=['w20','w100','w20w'].reduce((s,id)=>s+(+document.getElementById(id)?.value||0),0);
   const el=document.getElementById('wtot');
-  el.textContent=tot+'%'; el.style.color=Math.abs(tot-100)<1?'var(--up)':'var(--dn)';
+  el.textContent=t+'%'; el.style.color=Math.abs(t-100)<1?'var(--up)':'var(--dn)';
+}
+
+async function onBenchChange(){
+  bench=document.getElementById('benchSel').value;
+  localStorage.setItem('bench_gf',bench);
+  const np=await dbGet(gfToYF(bench));
+  if(np){benchParsed=np;updateBenchStat();reprocess();updateStats();renderTab();}
+  else doRefresh(false);
+}
+
+function updateBenchStat(){
+  const idx=indices.find(x=>x.gf===bench);
+  document.getElementById('bLbl').textContent=idx?.label||bench;
+  if(!benchParsed){document.getElementById('sBench').textContent='Error';return;}
+  const c=benchParsed.closes,cur=c[c.length-1],prev=c[c.length-2]||cur;
+  const ch=(cur-prev)/prev*100;
+  document.getElementById('sBench').innerHTML=
+    `<span style="font-size:12px">${cur.toFixed(0)}</span> <span style="font-size:10px;color:${ch>=0?'var(--up)':'var(--dn)'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`;
 }
 
 // ═══════════════════════════════════════════════════════════
 // STATS
 // ═══════════════════════════════════════════════════════════
-function updateStats() {
+function updateStats(){
   const active=universe.filter(s=>s.active);
   document.getElementById('sTotal').textContent=active.length;
-  let a20=0,a100=0,a20w=0,all3=0,ld=0;
-  active.forEach(s=>{
-    const d=mktData[s.t]; if (!d) return; ld++;
-    if(d.ab20)a20++; if(d.ab100)a100++; if(d.ab20w)a20w++;
-    if(d.ab20&&d.ab100&&d.ab20w)all3++;
-  });
-  if (ld) {
-    document.getElementById('s20d').textContent=`${a20}/${ld}`;
-    document.getElementById('s100d').textContent=`${a100}/${ld}`;
+  let a20=0,a100=0,a20w=0,all=0,ld=0;
+  active.forEach(s=>{const d=mktMap[s.gf];if(!d)return;ld++;
+    if(d.ab20)a20++;if(d.ab100)a100++;if(d.ab20w)a20w++;
+    if(d.ab20&&d.ab100&&d.ab20w)all++;});
+  if(ld){
+    document.getElementById('s20').textContent=`${a20}/${ld}`;
+    document.getElementById('s100').textContent=`${a100}/${ld}`;
     document.getElementById('s20w').textContent=`${a20w}/${ld}`;
-    document.getElementById('sAll').textContent=`${all3}/${ld}`;
+    document.getElementById('sAll').textContent=`${all}/${ld}`;
   }
 }
 
 // ═══════════════════════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════════════════════
-function scTheme(s) {
-  if(s>=80)return{strip:'var(--c5s)',bg:'var(--c5b)',ink:'var(--c5i)'};
-  if(s>=65)return{strip:'var(--c4s)',bg:'var(--c4b)',ink:'var(--c4i)'};
-  if(s>=50)return{strip:'var(--c3s)',bg:'var(--c3b)',ink:'var(--c3i)'};
-  if(s>=35)return{strip:'var(--c2s)',bg:'var(--c2b)',ink:'var(--c2i)'};
-  return          {strip:'var(--c1s)',bg:'var(--c1b)',ink:'var(--c1i)'};
+function scT(s){
+  if(s>=80)return{st:'var(--c5s)',bg:'var(--c5b)',ink:'var(--c5i)'};
+  if(s>=65)return{st:'var(--c4s)',bg:'var(--c4b)',ink:'var(--c4i)'};
+  if(s>=50)return{st:'var(--c3s)',bg:'var(--c3b)',ink:'var(--c3i)'};
+  if(s>=35)return{st:'var(--c2s)',bg:'var(--c2b)',ink:'var(--c2i)'};
+  return         {st:'var(--c1s)',bg:'var(--c1b)',ink:'var(--c1i)'};
 }
 const fmt=(v,d=1)=>v==null||isNaN(v)?'—':(v>=0?'+':'')+v.toFixed(d)+'%';
-const fmtP=v=>v?'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
-const chgC=v=>v>=0?'var(--up)':'var(--dn)';
-const maBadge=(ab,pct)=>pct==null?'<span class="badge neu">—</span>'
+const fP=v=>v?'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+const cc=v=>v>=0?'var(--up)':'var(--dn)';
+const mab=(ab,pct)=>pct==null?'<span class="badge neu">—</span>'
   :`<span class="badge ${ab?'up':'dn'}">${ab?'▲':'▼'} ${Math.abs(pct).toFixed(2)}%</span>`;
-const hasData=()=>Object.values(mktData).some(Boolean);
-const noData=`<div class="loading"><div style="font-size:14px;margin-bottom:6px;color:var(--text)">No data loaded</div>
-  <div style="color:var(--muted);font-size:12px">Click <strong>↻ Refresh</strong> to load live market data</div>
-  <button class="btn primary" style="margin-top:14px" onclick="doRefresh(false)">↻ Load Data</button></div>`;
 
-function getStocks() {
-  const an=document.getElementById('selAnalyst').value;
-  const se=document.getElementById('selSector').value;
-  const q=document.getElementById('searchInput').value.toLowerCase();
-  const sk=document.getElementById('selSort').value;
+function getName(gf){ return nameCache[gf] || gf.split(':')[1] || gf; }
+
+function getStocks(){
+  const q=document.getElementById('srch').value.toLowerCase();
+  const sk=document.getElementById('sortSel').value;
   const hd=document.getElementById('hideND').checked;
   let arr=universe.filter(s=>s.active);
-  if(an)arr=arr.filter(s=>s.analyst===an);
-  if(se)arr=arr.filter(s=>s.sector===se);
-  if(q)arr=arr.filter(s=>s.name.toLowerCase().includes(q)||s.t.toLowerCase().includes(q));
-  if(hd)arr=arr.filter(s=>mktData[s.t]);
-  arr=arr.map(s=>({...s,d:mktData[s.t]||null}));
+  if(q) arr=arr.filter(s=>s.gf.toLowerCase().includes(q)||getName(s.gf).toLowerCase().includes(q));
+  if(hd) arr=arr.filter(s=>mktMap[s.gf]);
+  arr=arr.map(s=>({...s,d:mktMap[s.gf]||null,name:getName(s.gf)}));
   arr.sort((a,b)=>{
-    if(!a.d&&!b.d)return 0; if(!a.d)return 1; if(!b.d)return -1;
+    if(!a.d&&!b.d)return 0;if(!a.d)return 1;if(!b.d)return -1;
     switch(sk){
       case'score': return b.d.score-a.d.score;
       case'rs20':  return(b.d.p20||0)-(a.d.p20||0);
       case'rs100': return(b.d.p100||0)-(a.d.p100||0);
-      case'c1d':   return b.d.chg1d-a.d.chg1d;
-      case'c1m':   return b.d.chg1m-a.d.chg1m;
-      case'c3m':   return b.d.chg3m-a.d.chg3m;
+      case'c1d':   return b.d.c1d-a.d.c1d;
+      case'c1m':   return b.d.c1m-a.d.c1m;
+      case'c3m':   return b.d.c3m-a.d.c3m;
       default:     return b.d.score-a.d.score;
     }
   });
   return arr;
 }
 
+const hasData=()=>Object.values(mktMap).some(Boolean);
+const noDataHTML=`<div class="loading">
+  <div style="font-size:14px;margin-bottom:6px;color:var(--text)">No data loaded</div>
+  <div style="color:var(--muted);font-size:12px">Click <strong>↻ Refresh</strong> to fetch live data</div>
+  <button class="btn pri" style="margin-top:14px" onclick="doRefresh(false)">↻ Load Data</button></div>`;
+
 // ═══════════════════════════════════════════════════════════
-// HEATMAP
+// HEAT MAP
 // ═══════════════════════════════════════════════════════════
-function renderHeatmap() {
+function renderHeatmap(){
   const el=document.getElementById('tabHeatmap');
-  if(!hasData()){el.innerHTML=noData;return;}
-  const st=getStocks();
-  el.innerHTML=`<div class="heatmap">${st.map((s,i)=>{
+  if(!hasData()){el.innerHTML=noDataHTML;return;}
+  el.innerHTML=`<div class="heatmap">${getStocks().map((s,i)=>{
     if(!s.d){
-      const fail=tickerStatus[s.t]==='fail';
-      return `<div class="scard no-data">
-        <span class="rank">#${i+1}</span>
-        <div class="sname">${s.name}</div>
-        <div class="san">${s.analyst} · ${s.sector}</div>
-        <div style="margin-top:4px;font-size:10px;color:${fail?'var(--dn)':'var(--muted)'}">
-          ${fail?'⚠ Symbol error':'⏳ No data'}</div>
-        <div style="font-size:10px;color:var(--muted);margin-top:2px;font-family:monospace">${s.t}</div>
-        <button class="btn sm" style="margin-top:6px" onclick="editTicker('${s.t}')">✏ Fix Ticker</button>
+      const fail=statusMap[s.gf]==='fail';
+      return `<div class="scard">
+        <span class="rnk">#${i+1}</span>
+        <div class="nm">${s.name}</div>
+        <div class="sym">${s.gf}</div>
+        <div style="font-size:10px;color:${fail?'var(--dn)':'var(--muted)'}">
+          ${fail?'⚠ Symbol not found':'⏳ No data'}</div>
+        ${fail?`<button class="btn sm" style="margin-top:6px" onclick="editSymbol('${s.gf}')">✏ Edit Symbol</button>`:''}
       </div>`;
     }
-    const d=s.d, th=scTheme(d.score);
-    const st_dot=ts=>`<span style="font-size:9px;color:var(--muted)">${ts}</span>`;
-    return `<div class="scard" style="background:${th.bg};border-left-color:${th.strip}"
-      onmouseenter="showTip(event,'${s.t}')" onmouseleave="hideTip()">
-      <span class="rank" style="color:${th.ink}">#${i+1}</span>
-      <div class="sname">${s.name}</div>
-      <div class="san">${s.analyst} · ${s.sector}</div>
-      <div class="sprice">${fmtP(d.cur)}</div>
-      <div class="schg" style="color:${chgC(d.chg1d)}">${fmt(d.chg1d)} today
-        <span style="color:${chgC(d.chg1m)}"> · ${fmt(d.chg1m)} 1M</span></div>
-      <div class="sbar-bg"><div class="sbar" style="width:${d.score.toFixed(1)}%;background:${th.strip}"></div></div>
-      <div class="slabels"><span>RS Score</span><span style="font-weight:700;color:${th.ink}">${d.score.toFixed(0)}/100</span></div>
+    const d=s.d,th=scT(d.score);
+    return `<div class="scard" style="background:${th.bg};border-left-color:${th.st}"
+      onmouseenter="showTip(event,'${s.gf}')" onmouseleave="hideTip()">
+      <span class="rnk" style="color:${th.ink}">#${i+1}</span>
+      <div class="nm">${s.name}</div>
+      <div class="sym">${s.gf}</div>
+      <div class="pr">${fP(d.cur)}</div>
+      <div class="ch" style="color:${cc(d.c1d)}">${fmt(d.c1d)} today
+        <span style="color:${cc(d.c1m)}"> · ${fmt(d.c1m)} 1M</span></div>
+      <div class="sb"><div class="sbf" style="width:${d.score.toFixed(1)}%;background:${th.st}"></div></div>
+      <div class="sll"><span>RS Score</span><span style="font-weight:700;color:${th.ink}">${d.score.toFixed(0)}/100</span></div>
       <div class="dots">
         <div class="dot" style="background:${d.ab20?'var(--up)':'var(--dn)'}"></div>
         <div class="dot" style="background:${d.ab100?'var(--up)':'var(--dn)'}"></div>
         <div class="dot" style="background:${d.ab20w?'var(--up)':'var(--dn)'}"></div>
-        <span class="dot-lbl">20d·100d·20W</span>
+        <span class="dotl">20d·100d·20W</span>
       </div>
     </div>`;
   }).join('')}</div>`;
 }
 
 // ═══════════════════════════════════════════════════════════
-// TABLE
+// RANKINGS TABLE
 // ═══════════════════════════════════════════════════════════
-function renderTable() {
+function renderTable(){
   const el=document.getElementById('tabTable');
-  if(!hasData()){el.innerHTML=noData;return;}
-  const st=getStocks();
-  const ch=v=>`<span style="color:${chgC(v)}">${fmt(v)}</span>`;
-  el.innerHTML=`<div class="tbl-wrap"><table class="dtbl">
-    <thead><tr><th>#</th><th>Stock</th><th>Price</th>
+  if(!hasData()){el.innerHTML=noDataHTML;return;}
+  const ch=v=>`<span style="color:${cc(v)}">${fmt(v)}</span>`;
+  el.innerHTML=`<div class="tw"><table class="dt">
+    <thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Price</th>
     <th>1D</th><th>1W</th><th>1M</th><th>3M</th>
-    <th>RS vs 20d</th><th>RS vs 100d</th><th>RS vs 20W</th>
+    <th>RS÷20d MA</th><th>RS÷100d MA</th><th>RS÷20W MA</th>
     <th>Signal</th><th>Score</th></tr></thead>
-    <tbody>${st.map((s,i)=>{
+    <tbody>${getStocks().map((s,i)=>{
       if(!s.d) return `<tr><td>${i+1}</td>
-        <td><strong>${s.name}</strong><br>
-        <span style="color:var(--dn);font-size:10px">⚠ No data · <span style="font-family:monospace">${s.t}</span>
-        &nbsp;<button class="btn sm" onclick="editTicker('${s.t}')">✏ Fix</button></span></td>
-        <td colspan="10" style="color:var(--muted)">—</td></tr>`;
-      const d=s.d, th=scTheme(d.score);
+        <td style="font-family:monospace;font-size:11px">${s.gf}</td>
+        <td>${s.name}</td>
+        <td colspan="10" style="color:var(--muted)">
+          ${statusMap[s.gf]==='fail'?'⚠ Symbol error &nbsp;<button class="btn sm" onclick="editSymbol(\''+s.gf+'\')">✏ Fix</button>':'No data'}</td></tr>`;
+      const d=s.d,th=scT(d.score);
       const sig=d.ab20&&d.ab100&&d.ab20w
         ?'<span class="badge up">All Green ✓</span>'
         :!d.ab20&&!d.ab100&&!d.ab20w
@@ -765,13 +705,14 @@ function renderTable() {
           :'<span class="badge neu">Mixed</span>';
       return `<tr>
         <td style="color:var(--muted)">${i+1}</td>
-        <td><strong>${s.name}</strong><br><span style="color:var(--muted);font-size:10px;font-family:monospace">${s.t}</span>
-          <span style="color:var(--muted);font-size:10px"> · ${s.analyst}</span></td>
-        <td><strong>${fmtP(d.cur)}</strong></td>
-        <td>${ch(d.chg1d)}</td><td>${ch(d.chg1w)}</td><td>${ch(d.chg1m)}</td><td>${ch(d.chg3m)}</td>
-        <td>${maBadge(d.ab20,d.p20)}</td>
-        <td>${maBadge(d.ab100,d.p100)}</td>
-        <td>${maBadge(d.ab20w,d.p20w)}</td>
+        <td style="font-family:monospace;font-size:11px">${s.gf}</td>
+        <td><strong>${s.name}</strong></td>
+        <td><strong>${fP(d.cur)}</strong></td>
+        <td>${ch(d.c1d)}</td><td>${ch(d.c1w)}</td>
+        <td>${ch(d.c1m)}</td><td>${ch(d.c3m)}</td>
+        <td>${mab(d.ab20,d.p20)}</td>
+        <td>${mab(d.ab100,d.p100)}</td>
+        <td>${mab(d.ab20w,d.p20w)}</td>
         <td>${sig}</td>
         <td><strong style="color:${th.ink};font-size:14px">${d.score.toFixed(0)}</strong></td>
       </tr>`;
@@ -781,31 +722,35 @@ function renderTable() {
 // ═══════════════════════════════════════════════════════════
 // TECHNICAL
 // ═══════════════════════════════════════════════════════════
-function renderTechnical() {
+function renderTechnical(){
   const el=document.getElementById('tabTechnical');
-  if(!hasData()){el.innerHTML=noData;return;}
-  const st=getStocks();
-  const ch=v=>`<span style="color:${chgC(v)}">${fmt(v)}</span>`;
-  el.innerHTML=`<div class="tbl-wrap"><table class="dtbl">
-    <thead><tr><th>#</th><th>Stock</th><th>Price</th>
-    <th>RS vs 20d</th><th>RS vs 100d</th><th>RS vs 20W</th>
+  if(!hasData()){el.innerHTML=noDataHTML;return;}
+  const ch=v=>`<span style="color:${cc(v)}">${fmt(v)}</span>`;
+  el.innerHTML=`<div class="tw"><table class="dt">
+    <thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Price</th>
+    <th>RS÷20d</th><th>RS÷100d</th><th>RS÷20W</th>
     <th>RS Trend</th><th>RSI 14</th><th>52W High</th>
     <th>1M</th><th>3M</th><th>Score</th></tr></thead>
-    <tbody>${st.map((s,i)=>{
-      if(!s.d) return `<tr><td>${i+1}</td><td>${s.name}</td><td colspan="10" style="color:var(--muted)">No data</td></tr>`;
-      const d=s.d, th=scTheme(d.score);
+    <tbody>${getStocks().map((s,i)=>{
+      if(!s.d) return `<tr><td>${i+1}</td>
+        <td style="font-family:monospace;font-size:11px">${s.gf}</td>
+        <td>${s.name}</td><td colspan="10" style="color:var(--muted)">No data</td></tr>`;
+      const d=s.d,th=scT(d.score);
       const ab=(v,p)=>`<span style="color:${v?'var(--up)':'var(--dn)'}">${v?'▲':'▼'}</span> ${p!=null?(p>=0?'+':'')+p.toFixed(2)+'%':'—'}`;
       const rc=d.rsi>70?'var(--dn)':d.rsi<30?'var(--up)':'var(--text)';
-      const trend=d.trend5!=null?`<span style="color:${d.trend5>=0?'var(--up)':'var(--dn)'}">${d.trend5>=0?'↑ Rising':'↓ Falling'}</span>`:'—';
+      const tr=d.t5!=null?`<span style="color:${d.t5>=0?'var(--up)':'var(--dn)'}">${d.t5>=0?'↑ Rising':'↓ Falling'}</span>`:'—';
       return `<tr>
         <td>${i+1}</td>
-        <td><strong>${s.name}</strong><br><span style="color:var(--muted);font-size:10px">${s.analyst}</span></td>
-        <td>${fmtP(d.cur)}</td>
-        <td>${ab(d.ab20,d.p20)}</td><td>${ab(d.ab100,d.p100)}</td><td>${ab(d.ab20w,d.p20w)}</td>
-        <td>${trend}</td>
+        <td style="font-family:monospace;font-size:11px">${s.gf}</td>
+        <td><strong>${s.name}</strong></td>
+        <td>${fP(d.cur)}</td>
+        <td>${ab(d.ab20,d.p20)}</td>
+        <td>${ab(d.ab100,d.p100)}</td>
+        <td>${ab(d.ab20w,d.p20w)}</td>
+        <td>${tr}</td>
         <td>${d.rsi!=null?`<span style="color:${rc}">${d.rsi.toFixed(1)}</span>`:'—'}</td>
-        <td>${ch(d.fromHigh)}</td>
-        <td>${ch(d.chg1m)}</td><td>${ch(d.chg3m)}</td>
+        <td>${ch(d.fromH)}</td>
+        <td>${ch(d.c1m)}</td><td>${ch(d.c3m)}</td>
         <td><strong style="color:${th.ink};font-size:13px">${d.score.toFixed(0)}</strong></td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
@@ -814,243 +759,239 @@ function renderTechnical() {
 // ═══════════════════════════════════════════════════════════
 // UNIVERSE
 // ═══════════════════════════════════════════════════════════
-function renderUniverse() {
+function renderUniverse(){
   const el=document.getElementById('tabUniverse');
-  const sectors=[...new Set(universe.map(s=>s.sector))].sort();
+  const fail=universe.filter(s=>statusMap[s.gf]==='fail').length;
   const active=universe.filter(s=>s.active).length;
-  const failed=universe.filter(s=>tickerStatus[s.t]==='fail').length;
+
+  // Group by exchange prefix
+  const groups={};
+  universe.forEach(s=>{
+    const ex=s.gf.split(':')[0]||'Other';
+    if(!groups[ex])groups[ex]=[];
+    groups[ex].push(s);
+  });
 
   el.innerHTML=`<div class="upanel">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
       <div>
         <strong style="font-size:14px">Stock Universe</strong>
         <div style="color:var(--muted);font-size:11px;margin-top:2px">
           ${active}/${universe.length} active
-          ${failed?`· <span style="color:var(--dn)">⚠ ${failed} symbol errors</span>`:''}
+          ${fail?`· <span style="color:var(--dn)">⚠ ${fail} symbol errors</span>`:'· ✓ all OK'}
         </div>
         <div style="color:var(--muted);font-size:11px;margin-top:2px">
-          Click the <strong>ticker badge</strong> next to any stock to edit it inline.
+          Use <strong>Google Finance symbols</strong> (e.g. <code>NSE:RELIANCE</code>, <code>INDEXBOM:BSE_500</code>).
+          Names are fetched automatically.
         </div>
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap">
         <button class="btn" onclick="selAll(true)">Select All</button>
         <button class="btn" onclick="selAll(false)">Deselect All</button>
-        <button class="btn primary" onclick="addNewStock()">+ Add Stock</button>
-        <button class="btn" onclick="verifyAll()">🔍 Verify All</button>
+        <button class="btn pri" onclick="addStock()">+ Add Stock</button>
+        <button class="btn" onclick="verifyFailed()">🔍 Verify Failed</button>
       </div>
     </div>
-    <div class="ugrid">${sectors.map(sec=>{
-      const stocks=universe.filter(s=>s.sector===sec);
-      return `<div>
-        <div class="usec-hdr">
-          <span>${sec}</span>
-          <span>${stocks.filter(s=>s.active).length}/${stocks.length}</span>
-        </div>
+    <div class="ugrid">${Object.entries(groups).map(([ex,stocks])=>`
+      <div>
+        <div class="ushdr"><span>${ex}</span><span>${stocks.filter(s=>s.active).length}/${stocks.length}</span></div>
         ${stocks.map(s=>{
-          const st=tickerStatus[s.t];
-          const dotC=st==='ok'?'var(--up)':st==='fail'?'var(--dn)':'var(--muted)';
-          const dotT=st==='ok'?'Data OK':st==='fail'?'Symbol error – click to fix':'Not checked yet';
-          return `<div class="uitem" id="urow_${s.t.replace(/[^a-z0-9]/gi,'_')}">
-            <input class="ucheck" type="checkbox" ${s.active?'checked':''}
-              onchange="toggleStock('${s.t}')">
-            <div class="status-dot" style="background:${dotC}" title="${dotT}"></div>
+          const st=statusMap[s.gf];
+          const dc=st==='ok'?'var(--up)':st==='fail'?'var(--dn)':'var(--muted)';
+          const n=getName(s.gf);
+          const safe=s.gf.replace(/[^a-z0-9]/gi,'_');
+          return `<div class="uitem" id="ur_${safe}">
+            <input type="checkbox" ${s.active?'checked':''} onchange="toggleStock('${s.gf}')">
+            <div class="sdot" style="background:${dc}" title="${st||'pending'}"></div>
             <div class="uinfo">
-              <div class="un">${s.name}</div>
-              <div class="utrow" id="trow_${s.t.replace(/[^a-z0-9]/gi,'_')}">
-                <span class="ticker-badge" onclick="editTicker('${s.t}')" title="Click to edit ticker">${s.t}</span>
-                ${st==='fail'?'<span style="font-size:10px;color:var(--dn)">⚠ error</span>':''}
+              <div class="un">${n}</div>
+              <div style="display:flex;align-items:center;gap:5px;margin-top:2px" id="sr_${safe}">
+                <span class="usym" onclick="editSymbol('${s.gf}')" title="Click to edit">${s.gf}</span>
+                ${st==='fail'?'<span style="font-size:10px;color:var(--dn)">⚠</span>':''}
               </div>
-              <div style="font-size:10px;color:var(--muted)">${s.analyst}</div>
             </div>
-            <button class="btn sm danger" onclick="removeStock('${s.t}')" title="Remove from universe" style="flex-shrink:0;padding:2px 6px">✕</button>
+            <button class="btn sm dng" onclick="removeStock('${s.gf}')" style="padding:2px 5px">✕</button>
           </div>`;
         }).join('')}
-      </div>`;
-    }).join('')}</div>
+      </div>`).join('')}
+    </div>
   </div>`;
 }
 
-// Inline ticker edit
-function editTicker(oldTicker) {
-  const safe = oldTicker.replace(/[^a-z0-9]/gi,'_');
-  const row = document.getElementById('trow_' + safe);
-  if (!row) return;
-  const s = universe.find(x=>x.t===oldTicker);
-  if (!s) return;
-  row.innerHTML = `<div class="ticker-edit-wrap">
-    <input class="ticker-input" id="tedit_${safe}" type="text" value="${s.t}" placeholder="e.g. RELIANCE.NS">
-    <button class="btn sm primary" onclick="saveTicker('${oldTicker}','tedit_${safe}')">Save</button>
-    <button class="btn sm" onclick="renderUniverse()">Cancel</button>
+function editSymbol(oldGF){
+  const safe=oldGF.replace(/[^a-z0-9]/gi,'_');
+  const row=document.getElementById('sr_'+safe); if(!row)return;
+  row.innerHTML=`<div class="tedit">
+    <input class="tinp" id="ti_${safe}" type="text" value="${oldGF}" placeholder="NSE:SYMBOL">
+    <button class="btn sm pri" onclick="saveSymbol('${oldGF}','ti_${safe}')">Save</button>
+    <button class="btn sm" onclick="renderUniverse()">✕</button>
   </div>`;
-  const inp = document.getElementById('tedit_'+safe);
+  const inp=document.getElementById('ti_'+safe);
   inp.focus(); inp.select();
-  inp.onkeydown = e => {
-    if (e.key==='Enter') saveTicker(oldTicker,'tedit_'+safe);
-    if (e.key==='Escape') renderUniverse();
-  };
+  inp.onkeydown=e=>{if(e.key==='Enter')saveSymbol(oldGF,'ti_'+safe);if(e.key==='Escape')renderUniverse();};
 }
 
-function saveTicker(oldTicker, inputId) {
-  const newTicker = document.getElementById(inputId)?.value?.trim().toUpperCase();
-  if (!newTicker) return;
-  const s = universe.find(x=>x.t===oldTicker);
-  if (!s) return;
-  // Transfer cached data to new ticker key if exists
-  if (parsedCache[oldTicker]) { parsedCache[newTicker]=parsedCache[oldTicker]; delete parsedCache[oldTicker]; }
-  if (mktData[oldTicker])     { mktData[newTicker]=mktData[oldTicker];         delete mktData[oldTicker]; }
-  const oldStatus = tickerStatus[oldTicker];
-  delete tickerStatus[oldTicker];
-  s.t = newTicker;
-  tickerStatus[newTicker] = 'pending';
-  saveUniverse();
-  renderUniverse(); updateStats();
-  // Auto-fetch new ticker
-  cacheGet(newTicker).then(async cached => {
-    let parsed = cached;
-    if (!parsed) {
-      const raw = await yfFetch(newTicker);
-      parsed = parseYF(raw);
-      if (parsed) await cachePut(newTicker, parsed);
-    }
-    parsedCache[newTicker] = parsed;
-    mktData[newTicker] = processStock(parsed, benchParsed);
-    tickerStatus[newTicker] = parsed ? 'ok' : 'fail';
-    saveUniverse(); renderUniverse(); updateStats(); renderTab();
+async function saveSymbol(oldGF,inputId){
+  const newGF=document.getElementById(inputId)?.value?.trim().toUpperCase();
+  if(!newGF||newGF===oldGF){renderUniverse();return;}
+  const s=universe.find(x=>x.gf===oldGF); if(!s)return;
+  // Transfer caches
+  if(parsedMap[oldGF]){parsedMap[newGF]=parsedMap[oldGF];delete parsedMap[oldGF];}
+  if(mktMap[oldGF]){mktMap[newGF]=mktMap[oldGF];delete mktMap[oldGF];}
+  if(nameCache[oldGF]){nameCache[newGF]=nameCache[oldGF];delete nameCache[oldGF];}
+  s.gf=newGF; statusMap[newGF]='pending'; delete statusMap[oldGF];
+  saveUniverse(); renderUniverse();
+  // Fetch new symbol
+  const raw=await yfFetch(gfToYF(newGF));
+  const parsed=parseYF(raw);
+  if(parsed){await dbPut(gfToYF(newGF),parsed);statusMap[newGF]='ok';
+    if(parsed.name)nameCache[newGF]=parsed.name;
+    parsedMap[newGF]=parsed; mktMap[newGF]=process(parsed,benchParsed);
+    saveNameCache();
+  }else statusMap[newGF]='fail';
+  saveUniverse(); renderUniverse(); updateStats(); renderTab();
+}
+
+async function verifyFailed(){
+  const failed=universe.filter(s=>s.active&&statusMap[s.gf]==='fail');
+  if(!failed.length){alert('No failed symbols to verify');return;}
+  for(const s of failed){
+    const raw=await yfFetch(gfToYF(s.gf));
+    const parsed=parseYF(raw);
+    if(parsed){await dbPut(gfToYF(s.gf),parsed);statusMap[s.gf]='ok';
+      parsedMap[s.gf]=parsed;mktMap[s.gf]=process(parsed,benchParsed);
+      if(parsed.name)nameCache[s.gf]=parsed.name;
+    }else statusMap[s.gf]='fail';
+    await new Promise(r=>setTimeout(r,250));
+  }
+  saveNameCache(); renderUniverse(); updateStats(); renderTab();
+}
+
+function toggleStock(gf){const s=universe.find(x=>x.gf===gf);if(s){s.active=!s.active;saveUniverse();renderUniverse();updateStats();}}
+function selAll(v){universe.forEach(s=>s.active=v);saveUniverse();renderUniverse();updateStats();}
+function removeStock(gf){
+  if(!confirm(`Remove ${gf} from universe?`))return;
+  universe=universe.filter(x=>x.gf!==gf);saveUniverse();renderUniverse();updateStats();
+}
+function addStock(){
+  const gf=prompt('Google Finance symbol:\n(e.g. NSE:RELIANCE  or  BSE:500325)');
+  if(!gf)return;
+  const clean=gf.trim().toUpperCase();
+  if(universe.find(x=>x.gf===clean)){alert('Already in universe');return;}
+  universe.push({gf:clean,active:true});
+  saveUniverse(); renderUniverse();
+  // Auto-fetch name + data
+  yfFetch(gfToYF(clean)).then(raw=>{
+    const parsed=parseYF(raw);
+    if(parsed){dbPut(gfToYF(clean),parsed);statusMap[clean]='ok';
+      parsedMap[clean]=parsed;mktMap[clean]=process(parsed,benchParsed);
+      if(parsed.name)nameCache[clean]=parsed.name;
+      saveNameCache();
+    }else statusMap[clean]='fail';
+    renderUniverse();updateStats();renderTab();
   });
 }
 
-async function verifyAll() {
-  const failed = universe.filter(s=>s.active && (tickerStatus[s.t]==='fail' || !tickerStatus[s.t]));
-  if (!failed.length) { alert('All active tickers have data ✓'); return; }
-  alert(`Verifying ${failed.length} symbols…`);
-  for (const s of failed) {
-    const raw = await yfFetch(s.t);
-    const parsed = parseYF(raw);
-    if (parsed) { await cachePut(s.t,parsed); parsedCache[s.t]=parsed; mktData[s.t]=processStock(parsed,benchParsed); tickerStatus[s.t]='ok'; }
-    else { tickerStatus[s.t]='fail'; }
-    await new Promise(r=>setTimeout(r,200));
-  }
-  renderUniverse(); updateStats(); renderTab();
-}
-
-function toggleStock(t) {
-  const s=universe.find(x=>x.t===t); if(s){s.active=!s.active;saveUniverse();renderUniverse();updateStats();}
-}
-function selAll(v) { universe.forEach(s=>s.active=v); saveUniverse(); renderUniverse(); updateStats(); }
-function removeStock(t) {
-  if (!confirm(`Remove "${universe.find(x=>x.t===t)?.name}" from universe?`)) return;
-  universe=universe.filter(x=>x.t!==t); saveUniverse(); renderUniverse(); updateStats();
-}
-function addNewStock() {
-  const name=prompt('Company name:'); if(!name)return;
-  const t=prompt('Yahoo Finance ticker (e.g. RELIANCE.NS):'); if(!t)return;
-  const analyst=prompt('Analyst name:','Other')||'Other';
-  const sector=prompt('Sector:','Other')||'Other';
-  universe.push({name,t:t.trim().toUpperCase(),analyst,sector,active:true});
-  saveUniverse(); renderUniverse();
-}
-
 // ═══════════════════════════════════════════════════════════
-// SETTINGS (INDICES MANAGER)
+// SETTINGS
 // ═══════════════════════════════════════════════════════════
-function renderSettings() {
-  const el=document.getElementById('tabSettings');
-  el.innerHTML=`
-    <div class="upanel">
+function renderSettings(){
+  document.getElementById('tabSettings').innerHTML=`
+    <div class="spanel">
       <strong style="font-size:14px">Benchmark Indices</strong>
       <div style="color:var(--muted);font-size:11px;margin:4px 0 12px">
-        Select which index to compare RS against. Add custom indices using Yahoo Finance tickers.
+        Choose which index to use as the RS denominator (Stock ÷ Index).
+        Use Google Finance index symbols like <code>INDEXNSE:NIFTY_50</code>.
       </div>
-      ${indices.map((idx,i)=>`
-        <div class="idx-item">
-          <strong style="min-width:160px">${idx.label}</strong>
-          <span class="idx-tag">${idx.ticker}</span>
-          <span style="font-size:11px;color:var(--muted);flex:1">
-            ${idx.ticker===currentBench?'<span style="color:var(--up)">✓ Active benchmark</span>':''}
-          </span>
-          <button class="btn sm primary" onclick="setBench('${idx.ticker}')">Use as Benchmark</button>
-          ${i>=DEFAULT_INDICES.length?`<button class="btn sm danger" onclick="removeIndex(${i})">✕ Remove</button>`:''}
-        </div>`).join('')}
+      ${indices.map((idx,i)=>`<div class="irow">
+        <strong style="min-width:170px">${idx.label}</strong>
+        <span class="itag">${idx.gf}</span>
+        <span class="itag" style="color:var(--muted)">${gfToYF(idx.gf)}</span>
+        <span style="flex:1;font-size:11px">${idx.gf===bench?'<span style="color:var(--up)">✓ Active</span>':''}</span>
+        <button class="btn sm pri" onclick="setBench('${idx.gf}')">Use</button>
+        ${i>=DEFAULT_INDICES.length?`<button class="btn sm dng" onclick="removeIdx(${i})">✕</button>`:''}
+      </div>`).join('')}
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
         <strong style="font-size:12px">Add Custom Index</strong>
         <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <input type="text" id="newIdxLabel" placeholder="Label (e.g. Nifty IT)" style="width:180px">
-          <input type="text" id="newIdxTicker" placeholder="Ticker (e.g. ^CNXIT)" style="width:160px;font-family:monospace">
-          <button class="btn primary" onclick="addIndex()">+ Add Index</button>
+          <input type="text" id="newIdxLabel" placeholder="Label (e.g. Nifty IT)" style="width:170px">
+          <input type="text" id="newIdxGF" placeholder="GF symbol (e.g. INDEXNSE:NIFTY_IT)" style="width:230px;font-family:monospace">
+          <button class="btn pri" onclick="addIdx()">+ Add</button>
         </div>
         <div style="color:var(--muted);font-size:11px;margin-top:6px">
-          Examples: <code>^CNX200</code> (Nifty 200), <code>^CNXMIDCAP</code> (Midcap 100),
-          <code>^CNXSMALLCAP</code> (Smallcap), <code>BSE-200.BO</code> (BSE 200)
+          Common: <code>INDEXNSE:NIFTY_200</code> &nbsp;
+          <code>INDEXNSE:NIFTY_SMALLCAP_250</code> &nbsp;
+          <code>INDEXBOM:BSE_MIDCAP</code>
         </div>
       </div>
     </div>
-    <div class="idx-panel">
-      <strong style="font-size:13px">Cache Info</strong>
-      <div style="color:var(--muted);font-size:11px;margin:6px 0">
-        Data is stored in your browser's IndexedDB. It persists across page refreshes.
-        "↻ Refresh" uses cached data if fresh. "↻ Force Reload" always fetches live data.
+    <div class="spanel">
+      <strong style="font-size:14px">Symbol Format Reference</strong>
+      <div style="color:var(--muted);font-size:11px;margin-top:6px;line-height:1.8">
+        NSE stocks: <code>NSE:TATAMOTORS</code> &nbsp;|&nbsp;
+        BSE stocks: <code>BSE:500325</code> &nbsp;|&nbsp;
+        NSE indices: <code>INDEXNSE:NIFTY_50</code> &nbsp;|&nbsp;
+        BSE indices: <code>INDEXBOM:SENSEX</code><br>
+        Names are fetched automatically from Yahoo Finance when you add a symbol.
       </div>
-      <button class="btn danger" onclick="clearAllCache()">🗑 Clear All Cached Data</button>
+    </div>
+    <div class="spanel">
+      <strong style="font-size:14px">Cache</strong>
+      <div style="color:var(--muted);font-size:11px;margin:6px 0 10px">
+        Data stored in browser IndexedDB — persists across page reloads.
+      </div>
+      <button class="btn dng" onclick="clearCache()">🗑 Clear All Cached Data</button>
     </div>`;
 }
 
-function setBench(ticker) {
-  currentBench=ticker;
-  localStorage.setItem('omkara_bench', ticker);
-  document.getElementById('benchmarkSel').value=ticker;
-  cacheGet(ticker).then(np=>{
-    if(np){benchParsed=np;updateBenchStat(ticker,np);reprocessAll();updateStats();renderTab();}
+function setBench(gf){
+  bench=gf; localStorage.setItem('bench_gf',gf);
+  document.getElementById('benchSel').value=gf;
+  dbGet(gfToYF(gf)).then(np=>{
+    if(np){benchParsed=np;updateBenchStat();reprocess();updateStats();renderTab();}
     else doRefresh(false);
   });
   renderSettings();
 }
-
-function addIndex() {
+function addIdx(){
   const label=document.getElementById('newIdxLabel').value.trim();
-  const ticker=document.getElementById('newIdxTicker').value.trim().toUpperCase();
-  if(!label||!ticker){alert('Please enter both label and ticker');return;}
-  if(indices.find(x=>x.ticker===ticker)){alert('This index already exists');return;}
-  indices.push({label,ticker,active:true});
-  saveIndices(); populateBenchDropdown(); renderSettings();
+  const gf=document.getElementById('newIdxGF').value.trim().toUpperCase();
+  if(!label||!gf){alert('Please enter both label and symbol');return;}
+  if(indices.find(x=>x.gf===gf)){alert('Already exists');return;}
+  indices.push({label,gf});saveIndices();populateBenchDD();renderSettings();
 }
-
-function removeIndex(i) {
-  if(!confirm('Remove this index?'))return;
-  indices.splice(i,1); saveIndices(); populateBenchDropdown(); renderSettings();
-}
+function removeIdx(i){if(!confirm('Remove?'))return;indices.splice(i,1);saveIndices();populateBenchDD();renderSettings();}
 
 // ═══════════════════════════════════════════════════════════
 // TOOLTIP
 // ═══════════════════════════════════════════════════════════
-function showTip(e, ticker) {
-  const d=mktData[ticker], s=universe.find(x=>x.t===ticker);
-  if(!d||!s)return;
-  const th=scTheme(d.score);
-  const r=(l,v)=>`<span class="tip-lbl">${l}</span><span>${v}</span>`;
-  const c=v=>`<span style="color:${chgC(v)}">${fmt(v)}</span>`;
+function showTip(e,gf){
+  const d=mktMap[gf],n=getName(gf); if(!d)return;
+  const th=scT(d.score);
+  const r=(l,v)=>`<span class="tl">${l}</span><span>${v}</span>`;
+  const c=v=>`<span style="color:${cc(v)}">${fmt(v)}</span>`;
   const ab=(v,p)=>`<span style="color:${v?'var(--up)':'var(--dn)'}">${v?'Above':'Below'}</span>${p!=null?' ('+fmt(p)+')':''}`;
   document.getElementById('tip').innerHTML=`
-    <div class="tip-title" style="color:${th.ink}">${s.name}</div>
-    <div class="tip-grid">
-      ${r('Ticker','<code>'+s.t+'</code>')}
-      ${r('Analyst',s.analyst)}
-      ${r('Price',fmtP(d.cur))}
-      ${r('1D / 1M / 3M',`${c(d.chg1d)} / ${c(d.chg1m)} / ${c(d.chg3m)}`)}
-      <div class="tip-sep"></div>
-      ${r('RS vs 20d MA',ab(d.ab20,d.p20))}
-      ${r('RS vs 100d MA',ab(d.ab100,d.p100))}
-      ${r('RS vs 20W MA',ab(d.ab20w,d.p20w))}
-      ${r('RS Trend (5d)',d.trend5!=null?`<span style="color:${d.trend5>=0?'var(--up)':'var(--dn)'}">${d.trend5>=0?'↑ Rising':'↓ Falling'}</span>`:'—')}
-      <div class="tip-sep"></div>
+    <div class="ttl" style="color:${th.ink}">${n}</div>
+    <div class="tsub">${gf}</div>
+    <div class="tg">
+      ${r('Price',fP(d.cur))}
+      ${r('1D / 1M / 3M',`${c(d.c1d)} / ${c(d.c1m)} / ${c(d.c3m)}`)}
+      <div class="tsep"></div>
+      ${r('RS÷20d MA',  ab(d.ab20,d.p20))}
+      ${r('RS÷100d MA', ab(d.ab100,d.p100))}
+      ${r('RS÷20W MA',  ab(d.ab20w,d.p20w))}
+      ${r('RS Trend',d.t5!=null?`<span style="color:${d.t5>=0?'var(--up)':'var(--dn)'}">${d.t5>=0?'↑ Rising':'↓ Falling'}</span>`:'—')}
+      <div class="tsep"></div>
       ${r('RSI (14)',d.rsi!=null?d.rsi.toFixed(1):'—')}
-      ${r('From 52W High',fmt(d.fromHigh))}
+      ${r('From 52W High',fmt(d.fromH))}
       ${r('RS Score',`<strong style="color:${th.ink};font-size:14px">${d.score.toFixed(1)}/100</strong>`)}
     </div>`;
   document.getElementById('tip').style.display='block';
   moveTip(e);
 }
-document.addEventListener('mousemove', e=>{if(document.getElementById('tip').style.display!=='none')moveTip(e);});
-function moveTip(e) {
+document.addEventListener('mousemove',e=>{if(document.getElementById('tip').style.display!=='none')moveTip(e);});
+function moveTip(e){
   const t=document.getElementById('tip');
   t.style.left=Math.min(e.clientX+14,window.innerWidth-t.offsetWidth-10)+'px';
   t.style.top=Math.min(e.clientY-10,window.innerHeight-t.offsetHeight-10)+'px';
@@ -1060,14 +1001,14 @@ function hideTip(){document.getElementById('tip').style.display='none';}
 // ═══════════════════════════════════════════════════════════
 // TABS & LOADING
 // ═══════════════════════════════════════════════════════════
-function showTab(name) {
+function showTab(name){
   currentTab=name;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
   ['Heatmap','Table','Technical','Universe','Settings'].forEach(n=>
     document.getElementById('tab'+n).classList.toggle('hidden',n.toLowerCase()!==name));
   renderTab();
 }
-function renderTab() {
+function renderTab(){
   switch(currentTab){
     case'heatmap':   renderHeatmap();   break;
     case'table':     renderTable();     break;
@@ -1076,80 +1017,63 @@ function renderTab() {
     case'settings':  renderSettings();  break;
   }
 }
-function loadingUI(msg,pct) {
+function loadUI(msg,pct){
   const id='tab'+currentTab.charAt(0).toUpperCase()+currentTab.slice(1);
   document.getElementById(id).innerHTML=`<div class="loading">
     <div class="spinner"></div>
-    <div class="ptext">${msg}</div>
+    <div style="color:var(--text);margin-bottom:4px">${msg}</div>
     <div class="pbar"><div class="pfill" style="width:${((pct||0)*100).toFixed(0)}%"></div></div>
   </div>`;
 }
 
-// ═══════════════════════════════════════════════════════════
-// BENCHMARK DROPDOWN
-// ═══════════════════════════════════════════════════════════
-function populateBenchDropdown() {
-  const sel=document.getElementById('benchmarkSel');
-  sel.innerHTML=indices.map(idx=>
-    `<option value="${idx.ticker}" ${idx.ticker===currentBench?'selected':''}>${idx.label} (${idx.ticker})</option>`
+function populateBenchDD(){
+  const sel=document.getElementById('benchSel');
+  sel.innerHTML=indices.map(i=>
+    `<option value="${i.gf}" ${i.gf===bench?'selected':''}>${i.label}</option>`
   ).join('');
 }
 
 // ═══════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════
-async function init() {
-  // Restore TTL
-  const savedTTL=localStorage.getItem('omkara_ttl');
+async function init(){
+  const savedTTL=localStorage.getItem('ttl');
   if(savedTTL){const el=document.getElementById('ttlSel');if(el)el.value=savedTTL;}
-
-  // Populate dropdowns
-  const analysts=[...new Set(universe.map(s=>s.analyst))].sort();
-  const sectors=[...new Set(universe.map(s=>s.sector))].sort();
-  const aEl=document.getElementById('selAnalyst');
-  analysts.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;aEl.appendChild(o);});
-  const sEl=document.getElementById('selSector');
-  sectors.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sEl.appendChild(o);});
-
-  populateBenchDropdown();
-  updateWTotal();
+  populateBenchDD();
+  updWTot();
   document.getElementById('sTotal').textContent=universe.filter(s=>s.active).length;
-  document.getElementById('searchInput').addEventListener('input',renderTab);
-
-  // Load cached data immediately (fast)
+  document.getElementById('srch').addEventListener('input',renderTab);
   await updateCacheBar();
-  const allCached=await cacheGetAll();
-  const ttl=getTTLms();
-  const now=Date.now();
-  let loaded=0;
-  for(const row of allCached){
-    if((now-row.ts)<ttl){
-      parsedCache[row.ticker]=row.parsed;
-      loaded++;
-    }
-  }
-  if(loaded>0){
-    // Load benchmark from cache
-    const nb=await cacheGet(currentBench);
-    benchParsed=nb;
-    if(nb) updateBenchStat(currentBench,nb);
-    // Process all stocks
-    universe.filter(s=>s.active).forEach(s=>{
-      if(parsedCache[s.t]){
-        mktData[s.t]=processStock(parsedCache[s.t],benchParsed);
-        tickerStatus[s.t]='ok';
-      }
+
+  // Load everything from IndexedDB cache immediately
+  const all=await dbAll(), now=Date.now(), ttl=getTTL();
+  const fresh=all.filter(x=>(now-x.ts)<ttl);
+  if(fresh.length>0){
+    fresh.forEach(row=>{
+      const gf=yfToGF(row.k);
+      parsedMap[gf]=row.v;
     });
-    document.getElementById('lastUpd').textContent=
-      'From cache · '+new Date(Math.max(...allCached.filter(r=>(now-r.ts)<ttl).map(r=>r.ts))).toLocaleTimeString('en-IN');
+    const bCached=fresh.find(x=>x.k===gfToYF(bench));
+    if(bCached){
+      benchParsed=bCached.v; updateBenchStat();
+      universe.filter(s=>s.active).forEach(s=>{
+        if(parsedMap[s.gf]){
+          mktMap[s.gf]=process(parsedMap[s.gf],benchParsed);
+          if(parsedMap[s.gf].name&&!nameCache[s.gf])nameCache[s.gf]=parsedMap[s.gf].name;
+          statusMap[s.gf]='ok';
+        }
+      });
+    }
+    const latest=Math.max(...fresh.map(x=>x.ts));
+    document.getElementById('lupd').textContent='From cache · '+new Date(latest).toLocaleTimeString('en-IN');
     updateStats(); renderTab();
   } else {
-    renderTab(); // show "no data" screen
+    renderTab();
     doRefresh(false);
   }
 }
 
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
